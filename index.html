@@ -200,6 +200,14 @@ table.bang{border-collapse:separate;border-spacing:0;font-size:13.5px;min-width:
 @media(max-width:560px){.luoi-khoa{grid-template-columns:repeat(3,1fr);gap:8px}.luoi-khoa .mon{padding:6px 6px 9px;border-radius:16px;gap:6px}.luoi-khoa .mon b{font-size:13.5px;padding:0 2px;white-space:nowrap}.luoi-khoa .mon small{padding:0}.luoi-khoa .hinh img{width:22px;height:22px;right:4px;top:4px;padding:3px}}
 .nhom-lop{margin:14px 0 8px;font-weight:800;color:#5847D8}
 .thoat{border:0;background:none;color:var(--phu);text-decoration:underline;font-size:13px}
+.an{display:none!important}
+.thanh-link{display:flex;align-items:center;gap:10px 16px;flex-wrap:wrap;background:#FFF6DC;border:1px solid #F2DFA6;border-radius:18px;padding:12px 16px;margin:12px 0}.thanh-link.khoa-hoc{background:#E6F6EF;border-color:#BFE5D4}.thanh-link.chua-mo{background:#F3EFFF;border-color:#D5CBFA}
+.thanh-link h3{margin:0;flex:1 1 100%;font-size:17px}.thanh-link .ghi{flex:1 1 100%;color:#4A4560}.o-nho{display:inline-flex;align-items:center;gap:7px;flex-wrap:wrap}.o-nho b{font-size:14.5px}
+.thanh-link select,.thanh-link input{border:1px solid #CFC5F2;border-radius:12px;padding:7px 10px;font:inherit;font-size:16px;font-weight:700;background:#fff;color:#2B2540;min-height:42px;box-sizing:border-box}.thanh-link .o-phut{width:84px}.thanh-link .o-mk{width:190px}.thanh-link .nut{min-height:42px}
+.vua-tao{flex:1 1 100%;display:flex;align-items:center;gap:8px 12px;flex-wrap:wrap;background:#EEF7EE;border:1px solid #B9DDBE;border-radius:14px;padding:10px 14px;box-sizing:border-box}.vua-tao[hidden]{display:none}.vua-tao b{color:#1B5E20}.vua-tao textarea{flex:1 1 100%;box-sizing:border-box;width:100%;border:1px dashed #9CC7A3;border-radius:10px;padding:8px 10px;font:inherit;font-size:13.5px;resize:vertical;overflow-wrap:anywhere;background:#fff}
+.dau-lk{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}.dau-lk h1{margin:0;font-size:26px}.con{color:#16704F;font-weight:700}.het{color:#A61B29;font-weight:700}
+@media(max-width:700px){.dh{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr));width:100%;gap:4px}.dh a{min-width:0;padding:7px 2px!important;text-align:center;font-size:12.5px;line-height:1.25;justify-content:flex-start}}
+@media(max-width:560px){.o-nho{width:100%}.o-nho b{flex:1 1 100%}.o-nho select{flex:1 1 130px;min-width:0}.thanh-link .o-mk{flex:1 1 130px;min-width:0}.thanh-link input[type=datetime-local]{flex:1 1 180px;min-width:0}.thanh-link .nut-nhom{width:100%;flex-wrap:wrap}.thanh-link .nut-nhom .nut{flex:1 1 auto;justify-content:center}}
 </style>
 </head>
 <body>
@@ -207,13 +215,14 @@ table.bang{border-collapse:separate;border-spacing:0;font-size:13.5px;min-width:
   <a class="logo" href="#"><i><img src="icon/logo.svg" alt=""></i><span><b>Phiếu bài tập Online</b><small>CÔ THẢO NGÂN · TOÁN 6</small></span></a>
   <nav class="dh">
     <a href="#" data-v="phieu"><img class="ic" src="icon/sach.png" alt=""> Phiếu bài tập</a>
+    <a href="#link" data-v="link"><img class="ic" src="icon/chep.png" alt=""> Link đã tạo</a>
     <a href="#ketqua" data-v="ketqua"><img class="ic" src="icon/kq.png" alt=""> Kết quả</a>
     <a href="#baocao" data-v="baocao"><img class="ic" src="icon/bc.png" alt=""> Báo cáo chi tiết</a>
   </nav>
 </div></header>
 <main id="noiDung"></main>
 <div class="chan">Phiếu bài tập Online · Học sinh mở link phiếu, nhập họ tên và lớp rồi làm bài – kết quả tự về file báo cáo của cô.</div>
-<script src="du_lieu.js?v=37751faea8"></script>
+<script src="du_lieu.js?v=c025e2444a"></script>
 <script>
 'use strict';
 const GOC = './';
@@ -237,11 +246,11 @@ const maNho = () => { if (MA_SAN) return MA_SAN; try { return localStorage.getIt
 function theGv() {
   return `<section class="the-gv"><img class="anh-gv" src="icon/avatar.jpg" alt="Ảnh cô">
     <div class="tt-gv"><b>${esc(THE.ten)}</b><span>${esc(THE.truong)}</span><span>${esc(THE.mon)} · SĐT: ${esc(THE.sdt)}</span><div class="khau">${THE.khau_hieu.map(x => `<i>${esc(x)}</i>`).join(' ')}</div></div>
-    <p class="ghi-gv">Bấm <b>Lấy link</b> ở từng phiếu, đặt giờ làm, hạn link, mật khẩu nếu cần, rồi gửi vào nhóm Zalo lớp. Học sinh mở link, nhập họ tên, lớp và làm bài; điểm tự về file báo cáo của cô.</p></section>`;
+    <p class="ghi-gv">Vào bộ phiếu, đặt giờ làm, hạn link, mật khẩu nếu cần, rồi chép <b>link cả khoá</b> hoặc <b>link từng phiếu</b> gửi vào nhóm Zalo lớp. Bấm <b>Mở</b> để xem nội dung. Học sinh mở link, nhập họ tên, lớp và làm bài; điểm tự về file báo cáo của cô.</p></section>`;
 }
 
 const CUA_CO = MON;
-// ---------- LẤY LINK ĐÃ KÝ: số phút làm, hạn mở link, mật khẩu (ô trống = không áp dụng) ----------
+// ---------- LẤY LINK ĐÃ KÝ kiểu trang trung tâm: link cả khoá, link từng phiếu, Mở xem thử, Link đã tạo ----------
 let KY = window.KHOA_KY; const BO_KY = 'THAONGAN-T6', te = s => new TextEncoder().encode(s);
 const tu64 = s => Uint8Array.from(atob(s.replace(/-/g, '+').replace(/_/g, '/')), c => c.charCodeAt(0));
 const ra64 = b => btoa(String.fromCharCode(...new Uint8Array(b))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
@@ -260,65 +269,117 @@ async function moKhoa(mk) {
 // Link riêng của cô: …/#co=<mã>. Mở một lần thì máy này nhớ khoá, mã được xoá ngay khỏi thanh địa chỉ.
 async function linkRieng() {
   const m = /^#co=(.*)$/.exec(location.hash); if (!m) return; history.replaceState(null, '', location.pathname + location.search);
-  const ma = m[1].trim(), xong = () => bao('✅ Máy này đã sẵn sàng lấy link');
+  const ma = m[1].trim(), xong = () => { bao('✅ Máy này đã sẵn sàng lấy link'); const m = MON.find(x => '#mon/' + x.ma === location.hash); if (m) veThanh(m); };
   if (!(window.crypto && crypto.subtle)) return bao('Trình duyệt này chưa lấy link được, cô mở link riêng bằng Chrome hoặc Safari nhé');
   try { await moKhoa(ma); return xong(); } catch (e) { }
   // Trình duyệt có thể còn giữ du_lieu.js cũ (khoá cất bằng mã cũ): tải lại bản mới rồi thử đúng 1 lần nữa
   try { const r = await fetch('du_lieu.js', { cache: 'reload' }); if (!r.ok) throw 0; const k = /window\.KHOA_KY=(\{.*\});/.exec(await r.text()); KY = JSON.parse(k[1]); } catch (e) { return bao('Chưa tải được dữ liệu, cô kiểm tra mạng rồi mở lại link riêng nhé'); }
   try { await moKhoa(ma); xong(); } catch (e) { bao('Mã trong link riêng chưa đúng, cô chép lại nguyên link trong tin bàn giao nhé'); }
 }
-async function kyLink(p, phut, han, mk) {
-  const a = phut ? phut.toString(36) : '0', b = han ? Math.floor(han / 60000).toString(36) : '0'; let duoi = '';
+async function kyMa(id, phut, han, mk) {   // chữ ký phủ: bộ | phiếu hoặc KHOA (cả khoá) hoặc XEM:… (xem thử) | phút | hạn | mật khẩu băm
+  const a = phut ? phut.toString(36) : '0', b = han ? Math.round(han / 60000).toString(36) : '0'; let duoi = '';
   if (mk) { const k = await crypto.subtle.importKey('raw', te(mk), 'PBKDF2', false, ['deriveBits']);
-    const r = new Uint8Array(await crypto.subtle.deriveBits({ name: 'PBKDF2', hash: 'SHA-256', salt: te([BO_KY, p.tab, a, b].join('|')), iterations: 150000 }, k, 256)); duoi = 'MK:' + [...r].map(x => x.toString(16).padStart(2, '0')).join(''); }
-  const s = await crypto.subtle.sign({ name: 'ECDSA', hash: 'SHA-256' }, khoaKy, te([BO_KY, p.tab, a, b, duoi].join('|')));
-  return linkPhieu(p.s) + '?k=' + a + '.' + b + '.' + ra64(s) + (mk ? '.m' : '');
+    const r = new Uint8Array(await crypto.subtle.deriveBits({ name: 'PBKDF2', hash: 'SHA-256', salt: te([BO_KY, id, a, b].join('|')), iterations: 150000 }, k, 256)); duoi = 'MK:' + [...r].map(x => x.toString(16).padStart(2, '0')).join(''); }
+  const s = await crypto.subtle.sign({ name: 'ECDSA', hash: 'SHA-256' }, khoaKy, te([BO_KY, id, a, b, duoi].join('|')));
+  return a + '.' + b + '.' + ra64(s) + (mk ? '.m' : '');
 }
 const hai = n => String(n).padStart(2, '0');
 const chuHan = ms => { const d = new Date(ms); return `${hai(d.getHours())}:${hai(d.getMinutes())} ngày ${hai(d.getDate())}/${hai(d.getMonth() + 1)}/${d.getFullYear()}`; };
 const oGio = d => `${d.getFullYear()}-${hai(d.getMonth() + 1)}-${hai(d.getDate())}T${hai(d.getHours())}:${hai(d.getMinutes())}`;
-function dongHop() { const n = $('#nenLink'); if (n) n.remove(); document.body.style.overflow = ''; }
-async function hopLink(p) {
-  dongHop(); const n = document.createElement('div'); n.className = 'nen-link'; n.id = 'nenLink'; document.body.appendChild(n); document.body.style.overflow = 'hidden';
-  n.onclick = e => { if (e.target === n || e.target.closest('[data-dong]')) dongHop(); };
-  const dau = `<button class="x-link" data-dong aria-label="Đóng">×</button><h2 id="tdLink">Lấy link cho học sinh</h2><p class="bai-link">${esc(p.t)}</p>`;
-  const khung = (t, h) => { n.innerHTML = `<${t} class="hop-link" role="dialog" aria-modal="true" aria-labelledby="tdLink">${dau}${h}</${t}>`; return n.firstElementChild; };
-  if (!(window.crypto && crypto.subtle && window.indexedDB)) { khung('div', '<p class="loi-link">Trình duyệt này chưa tạo được link. Cô mở trang bằng Chrome, Cốc Cốc hoặc Safari bản mới nhé.</p>'); return; }
-  if (!await layKhoa()) {
-    khung('div', '<p class="chu-link to">Cô mở trang bằng <b>link riêng</b> trong tin bàn giao nhé. Mở một lần, máy này sẽ nhớ.</p><button class="nut chinh to" type="button" data-dong>Đã hiểu</button>');
-    return;
-  }
-  const f = khung('form', `<p class="chu-link">Ô nào bỏ trống thì không áp dụng.</p>
-    <label>Số phút làm bài<input id="lPhut" type="number" inputmode="numeric" min="1" max="600" step="1" placeholder="Không giới hạn"></label>
-    <div class="chon-link" data-cho="phut">${[15, 30, 45, 60, 90].map(x => `<button type="button" data-p="${x}">${x} phút</button>`).join('')}</div><p class="chu-link">Hết giờ, bài tự nộp. Tải lại trang không được thêm giờ.</p>
-    <label>Link hết hạn lúc<input id="lHan" type="datetime-local"></label>
-    <div class="chon-link" data-cho="han"><button type="button" data-h="0">21:00 hôm nay</button><button type="button" data-h="1">21:00 ngày mai</button><button type="button" data-h="7">21:00 sau 7 ngày</button></div>
-    <label>Mật khẩu mở phiếu<input id="lMk" type="text" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="30" placeholder="Không cần mật khẩu"></label>
-    <p class="loi-link" role="alert"></p><button class="nut chinh to" type="submit">Tạo link</button><div class="ra-link" id="raLink" hidden></div>`);
-  const l = f.querySelector('.loi-link'), ra = $('#raLink'); let moi = '';
-  const cu = () => { if (moi) { moi = ''; ra.hidden = true; ra.innerHTML = ''; } l.textContent = ''; };
-  f.oninput = cu;
-  f.addEventListener('click', async e => {
-    const b = e.target.closest('button'); if (!b) return;
-    if (b.dataset.p) { $('#lPhut').value = b.dataset.p; cu(); }
-    else if (b.dataset.h) { const d = new Date(); d.setDate(d.getDate() + +b.dataset.h); d.setHours(21, 0, 0, 0); $('#lHan').value = oGio(d); cu(); }
-    else if (b.dataset.saochep) chep(b.dataset.saochep === 'link' ? moi : $('#tinLink').value, b.dataset.saochep === 'link' ? '✅ Đã sao chép link' : '✅ Đã sao chép tin nhắn');
-  });
-  f.noValidate = true;
-  f.onsubmit = async e => { e.preventDefault(); cu();
-    const oP = $('#lPhut'), oH = $('#lHan'), mk = chuanMk($('#lMk').value), ph = oP.value.trim();
-    if (oP.validity.badInput || (ph && !(/^\d+$/.test(ph) && +ph >= 1 && +ph <= 600))) { l.textContent = 'Số phút là số nguyên từ 1 đến 600.'; oP.focus(); return; }
-    if (oH.validity.badInput) { l.textContent = 'Cô chọn đủ cả ngày và giờ hết hạn.'; oH.focus(); return; }
-    const han = oH.value ? new Date(oH.value).getTime() : 0;
-    if (oH.value && !(han > Date.now())) { l.textContent = 'Giờ hết hạn đã qua, cô chọn lại nhé.'; oH.focus(); return; }
-    try { moi = await kyLink(p, ph ? +ph : 0, han, mk); } catch (x) { l.textContent = 'Chưa tạo được link, cô tải lại trang rồi thử lại.'; return; }
-    const d = [ph ? `Thời gian làm bài: ${+ph} phút` : '', han ? `Link mở đến: ${chuHan(han)}` : '', mk ? `Mật khẩu: ${mk}` : ''].filter(Boolean);
-    ra.innerHTML = `<p class="tom-link">${d.length ? d.map(esc).join('<br>') : 'Không đặt giờ làm, hạn link hay mật khẩu.'}</p><textarea id="tinLink" readonly rows="10" aria-label="Tin nhắn gửi học sinh">${esc([p.t, ...d, moi].join('\n'))}</textarea>
-      <div class="nut-nhom"><button type="button" class="nut chinh" data-saochep="tin">Sao chép tin nhắn</button><button type="button" class="nut" data-saochep="link">Chỉ sao chép link</button><a class="nut" id="moThu" target="_blank" rel="noopener" href="${esc(moi)}">Mở thử</a></div>`;
-    ra.hidden = false; ra.scrollIntoView({ block: 'nearest' }); };
-}
-document.addEventListener('keydown', e => { if (e.key === 'Escape') dongHop(); });
+let lech = 0; const bay = () => Date.now() + lech;   // giờ máy chủ, phòng máy cô sai giờ
+fetch(location.pathname + '?gio=' + Date.now(), { method: 'HEAD', cache: 'no-store' }).then(r => { const d = Date.parse(r.headers.get('Date') || ''); if (d) lech = d - Date.now(); }).catch(() => { });
 
+// ---------- HAI THANH: link cả khoá (k) + link từng phiếu (p). Máy nhớ số phút, hạn đã chọn; mật khẩu không nhớ ----------
+const KCH = 'tn6_chon', KLS = 'tn6_link_v1';
+const CH = { pPhut: '0', pNhap: '45', pHan: '0', kPhut: '0', kNhap: '45', kHan: '10080' }, NG = { p: '', k: '' }, MK = { p: '', k: '' };
+try { const x = JSON.parse(localStorage.getItem(KCH) || '{}'); Object.keys(CH).forEach(k => { if (typeof x[k] === 'string') CH[k] = x[k]; }); } catch (e) { }
+const nhoCh = () => { try { localStorage.setItem(KCH, JSON.stringify(CH)); } catch (e) { } };
+const MUC_PHUT = [['0', 'Không giới hạn'], ...[15, 30, 40, 45, 60, 90].map(x => [String(x), x + ' phút']), ['n', 'Tự nhập…']];
+const MUC_HAN = { p: [['0', 'Không hạn'], ['60', '1 giờ'], ['120', '2 giờ'], ['180', '3 giờ'], ['1440', '1 ngày'], ['4320', '3 ngày'], ['10080', '7 ngày'], ['43200', '30 ngày'], ['n', 'Chọn ngày giờ…']],
+  k: [['1440', '1 ngày'], ['4320', '3 ngày'], ['10080', '7 ngày'], ['20160', '14 ngày'], ['43200', '30 ngày'], ['129600', '3 tháng'], ['259200', '6 tháng'], ['525600', '1 năm'], ['n', 'Chọn ngày giờ…']] };
+const chonO = (id, ds, v, nhan) => `<select id="${id}" aria-label="${nhan}">${ds.map(x => `<option value="${x[0]}"${x[0] === v ? ' selected' : ''}>${x[1]}</option>`).join('')}</select>`;
+function oThanh(t, nhanPhut) {
+  const d = new Date(bay() + 864e5); d.setHours(21, 0, 0, 0);
+  return `<span class="o-nho"><b>${nhanPhut}</b>${chonO(t + 'Phut', MUC_PHUT, CH[t + 'Phut'], 'Số phút làm bài')}<input id="${t}Nhap" class="o-phut${CH[t + 'Phut'] === 'n' ? '' : ' an'}" type="number" inputmode="numeric" min="1" max="600" value="${esc(CH[t + 'Nhap'])}" aria-label="Nhập số phút"></span>
+    <span class="o-nho"><b>⏳ Link mở trong:</b>${chonO(t + 'Han', MUC_HAN[t], CH[t + 'Han'], 'Thời hạn link')}<input id="${t}Ngay" type="datetime-local"${CH[t + 'Han'] === 'n' ? '' : ' class="an"'} value="${NG[t] || oGio(d)}" aria-label="Link hết hạn lúc"></span>
+    <span class="o-nho"><b>🔑 Mật khẩu:</b><input id="${t}Mk" class="o-mk" type="text" maxlength="30" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="Để trống: không hỏi" value="${esc(MK[t])}" aria-label="Mật khẩu cho học sinh"><button class="nut" id="${t}Tao" type="button">Tạo số</button></span>`;
+}
+const haiThanh = m => `<div class="thanh-link khoa-hoc" id="thanhKhoa"><h3>🔗 Link cả khoá</h3>${oThanh('k', '⏱ Mỗi phiếu làm:')}
+    <span class="nut-nhom"><button class="nut chinh" id="chepKhoa" type="button"><img class="ic" src="icon/chep.png" alt=""> Chép link cả khoá</button><button class="nut" id="xemKhoa" type="button"><img class="ic" src="icon/mo_phieu.png" alt=""> Xem thử</button></span>
+    <span class="ghi">Một link mở được cả ${m.tong} phiếu, giờ làm tính riêng từng phiếu. Quá hạn thì cả link không mở được nữa.</span><div class="vua-tao" id="raKhoa" hidden></div></div>
+  <div class="thanh-link" id="thanhPhieu"><h3>📄 Link từng phiếu</h3>${oThanh('p', '⏱ Làm bài:')}
+    <span class="ghi">Đặt xong, cô bấm <b>Lấy link</b> ở phiếu cần giao là link được chép ngay. Hết giờ làm, bài tự nộp.</span></div>`;
+const chuaMo = () => `<div class="thanh-link chua-mo" id="chuaMo"><h3>🔑 Máy này chưa lấy link được</h3><span class="ghi">Cô mở <b>link riêng</b> trong tin bàn giao một lần, bằng chính trình duyệt này. Sau đó máy sẽ nhớ, cô bấm Mở và Lấy link bình thường.</span></div>`;
+async function veThanh(m) {
+  const o = $('#oThanh'); if (!o) return; const k = await layKhoa(); if (!o.isConnected) return;
+  if (!k) { o.innerHTML = chuaMo(); return; }
+  o.innerHTML = haiThanh(m);
+  ['k', 'p'].forEach(t => {
+    $('#' + t + 'Phut').onchange = e => { CH[t + 'Phut'] = e.target.value; $('#' + t + 'Nhap').classList.toggle('an', e.target.value !== 'n'); nhoCh(); };
+    $('#' + t + 'Nhap').oninput = e => { CH[t + 'Nhap'] = e.target.value; nhoCh(); };
+    $('#' + t + 'Han').onchange = e => { CH[t + 'Han'] = e.target.value; $('#' + t + 'Ngay').classList.toggle('an', e.target.value !== 'n'); nhoCh(); };
+    $('#' + t + 'Ngay').oninput = e => { NG[t] = e.target.value; };
+    $('#' + t + 'Mk').oninput = e => { MK[t] = e.target.value; };
+    $('#' + t + 'Tao').onclick = () => { MK[t] = $('#' + t + 'Mk').value = String(1000 + crypto.getRandomValues(new Uint32Array(1))[0] % 9000); };
+  });
+  $('#chepKhoa').onclick = () => layLink(m, null, $('#raKhoa'));
+  $('#xemKhoa').onclick = () => moXem(m, null);
+}
+// Đọc thanh, trả về {phut, han, mk} hoặc null (đã báo lỗi tại ô sai)
+function docThanh(t) {
+  const loi = (s, id) => { bao(s); const o = $(id); o.scrollIntoView({ block: 'center' }); o.focus(); return null; };
+  let phut = 0, han = 0;
+  if (CH[t + 'Phut'] === 'n') { const o = $('#' + t + 'Nhap'), v = o.value.trim(); if (o.validity.badInput || !/^\d+$/.test(v) || +v < 1 || +v > 600) return loi('Số phút là số nguyên từ 1 đến 600', '#' + t + 'Nhap'); phut = +v; } else phut = +CH[t + 'Phut'];
+  if (CH[t + 'Han'] === 'n') { const v = $('#' + t + 'Ngay').value; han = v ? new Date(v).getTime() : 0; if (!(han > bay() + 60000)) return loi('Cô chọn ngày giờ hết hạn sau lúc này nhé', '#' + t + 'Ngay'); }
+  else if (+CH[t + 'Han']) han = Math.ceil((bay() + CH[t + 'Han'] * 60000) / 60000) * 60000;
+  return { phut, han, mk: chuanMk(MK[t]) };
+}
+const linkKhoa = () => new URL(GOC + 'khoa/', location.href).href;
+async function chepLk(hua) {   // hua: chữ hoặc lời hứa. Safari chỉ cho chép khi gọi ngay lúc bấm nên đưa thẳng lời hứa vào ClipboardItem
+  const t = Promise.resolve(hua);
+  try { if (window.ClipboardItem && navigator.clipboard.write) { await navigator.clipboard.write([new ClipboardItem({ 'text/plain': t.then(x => new Blob([x], { type: 'text/plain' })) })]); return true; } } catch (e) { }
+  const s = await t; try { await navigator.clipboard.writeText(s); return true; } catch (e) { }
+  const a = document.createElement('textarea'); a.value = s; a.style.cssText = 'position:fixed;opacity:0'; document.body.appendChild(a); a.select(); let ok = false; try { ok = document.execCommand('copy'); } catch (x) { } a.remove(); return ok;
+}
+const docLs = () => { try { return JSON.parse(localStorage.getItem(KLS) || '[]'); } catch (e) { return []; } };
+const ghiLs = a => { try { localStorage.setItem(KLS, JSON.stringify(a.slice(0, 300))); } catch (e) { } };
+const tomTat = x => [x.ph ? (x.k ? `Mỗi phiếu làm ${x.ph} phút` : `Làm bài ${x.ph} phút`) : 'Không giới hạn giờ làm', x.h ? `Mở đến ${chuHan(x.h)}` : 'Không hạn', x.p ? `Mật khẩu: ${x.p}` : 'Không mật khẩu'];
+const loiNhan = x => [x.t, x.ph ? (x.k ? `Thời gian làm mỗi phiếu: ${x.ph} phút` : `Thời gian làm bài: ${x.ph} phút`) : '', x.h ? `Link mở đến: ${chuHan(x.h)}` : '', x.p ? `Mật khẩu: ${x.p}` : '', x.u].filter(Boolean).join('\n');
+const chuaSan = () => { bao('Cô mở link riêng trong tin bàn giao một lần trên máy này nhé'); const o = $('#chuaMo'); if (o) o.scrollIntoView({ block: 'center', behavior: 'smooth' }); };
+async function layLink(m, p, cho) {   // p = null: cả khoá
+  if (!khoaKy) return chuaSan();
+  if (p) document.querySelectorAll('.vua-tao.phieu').forEach(n => n.remove()); else { cho.hidden = true; cho.innerHTML = ''; }   // không để link cũ nằm lại
+  const d = docThanh(p ? 'p' : 'k'); if (!d) return;
+  const x = { t: p ? p.t : `${m.ten} học kì 2 – cả khoá (${m.tong} phiếu)`, k: p ? 0 : 1, ph: d.phut, h: d.han, p: d.mk, c: bay() };
+  const hua = kyMa(p ? p.tab : 'KHOA', d.phut, d.han, d.mk).then(k => x.u = p ? linkPhieu(p.s) + '?k=' + k : linkKhoa() + '?k=K.' + k);
+  let ok = false; try { ok = await chepLk(hua); await hua; } catch (e) { return bao('Chưa tạo được link, cô tải lại trang rồi thử lại nhé'); }
+  const ls = docLs(); ls.unshift(x); ghiLs(ls); bao(ok ? '✅ Đã chép link, cô dán vào nhóm lớp' : 'Link đã tạo, cô chép ở khung bên dưới nhé');
+  if (!cho.isConnected) return; let o = cho; if (p) { o = document.createElement('div'); o.className = 'vua-tao phieu'; cho.after(o); }
+  o.hidden = false; o.innerHTML = `<b>${ok ? '✅ Đã chép link' : '👉 Cô chép link này'}</b><span>${tomTat(x).map(esc).join(' · ')}</span><textarea readonly rows="3" aria-label="Link vừa tạo">${esc(x.u)}</textarea>
+    <span class="nut-nhom"><button class="nut" type="button" data-chep="link">Chép link</button><button class="nut" type="button" data-chep="tin">Chép kèm lời nhắn</button><button class="nut" type="button" data-chep="dong">Đóng</button></span>`;
+  o.querySelector('textarea').onclick = e => e.target.select();
+  o.onclick = async e => { const b = e.target.closest('[data-chep]'); if (!b) return; e.stopPropagation(); if (b.dataset.chep === 'dong') { if (p) o.remove(); else { o.hidden = true; o.innerHTML = ''; } return; }
+    bao(await chepLk(b.dataset.chep === 'tin' ? loiNhan(x) : x.u) ? '✅ Đã sao chép' : 'Chưa chép được, cô bấm vào ô link rồi chép nhé'); };
+  if (!ok) o.scrollIntoView({ block: 'nearest' });
+}
+// Mở xem thử: link 2 giờ loại riêng (XEM), phiếu không hỏi gì, không đếm giờ, không lưu, không gửi điểm
+async function moXem(m, p) {
+  if (!khoaKy) return chuaSan();
+  const w = window.open('', '_blank'); if (w) w.opener = null;
+  try { const k = await kyMa(p ? 'XEM:' + p.tab : 'XEM:KHOA', 0, Math.ceil(bay() / 60000) * 60000 + 72e5, ''), u = p ? linkPhieu(p.s) + '?k=X.' + k : linkKhoa() + '?k=Y.' + k; if (w) w.location = u; else location.href = u; }
+  catch (e) { if (w) w.close(); bao('Chưa mở được, cô tải lại trang rồi thử lại nhé'); }
+}
+// ---------- tab Link đã tạo (chỉ lưu trên máy này) ----------
+const conLai = c => c > 1728e5 ? Math.floor(c / 864e5) + ' ngày' : c > 72e5 ? Math.floor(c / 36e5) + ' giờ' : Math.ceil(c / 60000) + ' phút';
+function veLink() {
+  const a = docLs(), now = bay();
+  $('#noiDung').innerHTML = `<div class="dau-lk"><div><h1><img class="ic" src="icon/chep.png" alt=""> Link đã tạo</h1><div class="ghi">Danh sách lưu trên máy này. Em nào bắt đầu trước lúc hết hạn vẫn làm tiếp được đến hết số phút.</div></div>${a.length ? '<button class="nut" id="xoaLs" type="button">Xoá danh sách</button>' : ''}</div>
+    <div class="ds" style="margin-top:14px">${a.length ? a.map((x, i) => { const con = !x.h || x.h > now; return `<div class="dong${con ? ' mo' : ''}"><span class="ten"><b>${esc(x.t)}</b><small>Tạo lúc ${chuHan(x.c)} · ${tomTat(x).map(esc).join(' · ')}${x.h ? (con ? ` · <span class="con">còn ${conLai(x.h - now)}</span>` : ' · <span class="het">đã hết hạn</span>') : ''}</small></span>${con ? `<span class="nut-nhom"><button class="nut" type="button" data-i="${i}" data-c="tin">Chép kèm lời nhắn</button><button class="nut chinh" type="button" data-i="${i}" data-c="link">Chép link</button></span>` : ''}</div>`; }).join('') : '<p class="cho">Chưa tạo link nào trên máy này.</p>'}</div>`;
+  $('#noiDung').onclick = async e => {
+    if (e.target.id === 'xoaLs') { if (confirm('Xoá danh sách này? Link đã gửi học sinh vẫn dùng được.')) { ghiLs([]); veLink(); } return; }
+    const b = e.target.closest('[data-i]'); if (b) bao(await chepLk(b.dataset.c === 'tin' ? loiNhan(a[+b.dataset.i]) : a[+b.dataset.i].u) ? '✅ Đã sao chép' : 'Chưa sao chép được');
+  };
+}
 // ---------- màn chọn môn ----------
 function veTrangChu() {
   $('#noiDung').innerHTML = theGv() + `
@@ -328,7 +389,7 @@ function veTrangChu() {
 }
 
 // ---------- màn môn ----------
-function nutMo(s) { return `<span class="nut-nhom"><button class="nut chinh" data-link="${s}"><img class="ic" src="icon/chep.png" alt=""> Lấy link</button></span>`; }
+function nutMo(s) { return `<span class="nut-nhom"><button class="nut" type="button" data-mo="${s}"><img class="ic" src="icon/mo_phieu.png" alt=""> Mở</button><button class="nut chinh" type="button" data-link="${s}"><img class="ic" src="icon/chep.png" alt=""> Lấy link</button></span>`; }
 let tuKhoa = '', monCu = '';
 function veMon(ma) {
   const m = MON.find(x => x.ma === ma);
@@ -337,7 +398,8 @@ function veMon(ma) {
   $('#noiDung').innerHTML = `
     <a class="lui" href="#">← Tất cả bộ phiếu</a>
     <section class="dau-mon${m.khoa ? ' khoa' : ''}"><div class="hinh">${hinh(m)}</div>
-      <div><h1>${esc(m.ten)}</h1><p>${m.nbai} phiếu bài học + ${m.nde} đề ôn luyện. ${m.khoa ? '<b>Bộ này chưa mở</b>, danh sách để cô xem trước.' : 'Bấm <b>Lấy link</b> để đặt giờ làm, hạn link, mật khẩu rồi gửi học sinh.'}</p></div></section>
+      <div><h1>${esc(m.ten)}</h1><p>${m.nbai} phiếu bài học + ${m.nde} đề ôn luyện. ${m.khoa ? '<b>Bộ này chưa mở</b>, danh sách để cô xem trước.' : 'Gửi cả bộ bằng <b>Chép link cả khoá</b>, gửi từng phiếu bằng <b>Lấy link</b>, bấm <b>Mở</b> để xem nội dung.'}</p></div></section>
+    <div id="oThanh"></div>
     <div class="thanh-cong-cu"><input class="tim-kiem" id="tk" placeholder="Tìm bài, đề…" value="${esc(tuKhoa)}"></div>
     <div class="ds" id="dsPhieu"></div>`;
   const ve = () => {
@@ -350,13 +412,13 @@ function veMon(ma) {
       const de = it.k === 'de', stt = de ? 0 : (it.t.match(/^Bài (\d+)\./) || [0, 'Ô'])[1];
       if (k && !khongDau(it.t).includes(k)) return;
       if (m.khoa) { html += `<div class="dong khoa${de ? ' de' : ''}" data-khoa="1"><span class="so">${de ? 'Đ' : stt}</span><span class="ten"><b>${esc(it.t)}</b></span><span class="khoa-tag"><img class="ic" src="icon/khoa.png" alt=""> Chưa mở</span></div>`; return; }
-      html += `<div class="dong mo${de ? ' de' : ''}"><span class="so">${de ? 'Đ' : stt}</span><span class="ten"><b>${esc(it.t)}</b><small>${de ? 'Đề ôn luyện' : 'Phiếu bài học'}</small></span>${nutMo(it.s)}</div>`;
+      html += `<div class="dong mo${de ? ' de' : ''}"><span class="so">${de ? 'Đ' : stt}</span><span class="ten"><b>${esc(it.t)}</b><small>${it.n} câu · ${de ? 'Đề ôn luyện' : 'Phiếu bài học'}</small></span>${nutMo(it.s)}</div>`;
     });
     $('#dsPhieu').innerHTML = html || '<p class="cho">Không có phiếu phù hợp.</p>';
   };
   $('#tk').oninput = e => { tuKhoa = e.target.value; ve(); };
-  ve();
-  $('#noiDung').onclick = e => { const c = e.target.closest('[data-link]'); if (c) hopLink(m.ds.find(x => x.s === c.dataset.link)); else if (e.target.closest('[data-khoa]')) bao('🔒 Bộ này chưa mở'); };
+  ve(); veThanh(m);
+  $('#noiDung').onclick = e => { const c = e.target.closest('[data-link],[data-mo]'); if (c) { const p = m.ds.find(x => x.s === (c.dataset.link || c.dataset.mo)); c.dataset.mo ? moXem(m, p) : layLink(m, p, c.closest('.dong')); } else if (e.target.closest('[data-khoa]')) bao('🔒 Bộ này chưa mở'); };
 }
 
 // ---------- màn kết quả (đọc file báo cáo qua cầu nối, cần mã quản lý) ----------
@@ -474,12 +536,13 @@ function veBaoCao() {
 // ---------- điều hướng ----------
 function dieuHuong() {
   const h = decodeURIComponent(location.hash.replace(/^#/, '')).split('/');
-  const v = h[0] === 'mon' ? 'phieu' : h[0] === 'ketqua' ? 'ketqua' : h[0] === 'baocao' ? 'baocao' : 'phieu';
+  const v = h[0] === 'mon' ? 'phieu' : h[0] === 'ketqua' ? 'ketqua' : h[0] === 'baocao' ? 'baocao' : h[0] === 'link' ? 'link' : 'phieu';
   document.querySelectorAll('.dh a').forEach(a => a.classList.toggle('on', a.dataset.v === v));
   $('#noiDung').onclick = null;
   if (h[0] === 'mon') veMon(h[1]);
   else if (h[0] === 'ketqua') { const t = h.slice(1).join('/') || null; if (KQ.k) veKetQua(t); else if (maNho()) vaoKetQua(maNho(), t); else veDangNhap(); }
   else if (h[0] === 'baocao') veBaoCao();
+  else if (h[0] === 'link') veLink();
   else veTrangChu();
   window.scrollTo(0, 0);
 }

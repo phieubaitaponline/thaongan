@@ -1,0 +1,318 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Toán 6 học kì 2 – Cô Thảo Ngân</title>
+<link rel="icon" href="../icon/logo.svg">
+<style>
+:root{--nen:#FFF9F3;--chu:#2E2A47;--phu:#6B6785;--tim:#7C6CF0;--tim2:#EEEAFF;--hong:#FF8FAB;--hong2:#FFE4EC;--xanh:#3CC6A5;--xanh2:#DDF7EF;
+  --vang:#FFC94D;--vang2:#FFF3D1;--lam:#5BA8F5;--lam2:#E1EFFF;--cam:#FF8A5B;--vien:#EFE8F7;--bong:0 6px 22px rgba(124,108,240,.12)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--nen);color:var(--chu);font:16px/1.5 "Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;min-height:100vh;
+  background-image:radial-gradient(circle at 8% 4%,#FFE4EC 0,transparent 260px),radial-gradient(circle at 96% 10%,#E1EFFF 0,transparent 300px),radial-gradient(circle at 50% 100%,#DDF7EF 0,transparent 380px);background-attachment:fixed}
+a{color:inherit}
+button{font:inherit;cursor:pointer}
+.dau{position:sticky;top:0;z-index:40;background:rgba(255,249,243,.9);backdrop-filter:blur(8px);border-bottom:1px solid var(--vien)}
+.dau-in{max-width:1180px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;margin-right:auto}
+.logo i{font-style:normal;font-size:26px;width:44px;height:44px;border-radius:14px;background:linear-gradient(135deg,#FFE4EC,#EEEAFF);display:grid;place-items:center}
+.logo b{display:block;font-size:17px;line-height:1.15}
+.logo small{display:inline-block;font-size:11.5px;font-weight:700;letter-spacing:.04em;color:#C2185B;background:var(--hong2);border-radius:999px;padding:1px 9px;margin-top:2px}
+.dh{display:flex;gap:6px;flex-wrap:wrap}
+.dh a{text-decoration:none;padding:11px 22px;border-radius:999px;font-weight:700;font-size:18px;color:var(--phu);border:1px solid transparent;display:inline-flex;align-items:center;gap:8px}
+.dh a .ic{width:30px;height:30px;vertical-align:middle}
+.dh a.on{background:#fff;color:var(--tim);border-color:var(--vien);box-shadow:var(--bong)}
+.dh a:hover{color:var(--tim)}
+.mua{display:inline-flex;align-items:center;gap:6px;text-decoration:none;font-weight:700;color:#fff;background:linear-gradient(135deg,#FF9A7B,#FF7AA2);
+  padding:9px 16px;border-radius:999px;box-shadow:0 6px 16px rgba(255,122,162,.35);white-space:nowrap;border:0}
+.mua:hover{filter:brightness(1.05)}
+.mua.lon{padding:12px 22px;font-size:17px}
+main{max-width:1180px;margin:0 auto;padding:18px 16px 90px;position:relative}
+.anh-hung{display:grid;grid-template-columns:1.4fr 1fr;gap:18px;align-items:stretch;margin:6px 0 18px}
+.the-hung{background:#fff;border-radius:24px;padding:22px 24px;box-shadow:var(--bong);border:1px solid var(--vien);position:relative;overflow:hidden}
+.the-hung h1{margin:0 0 6px;font-size:28px;line-height:1.25}
+.the-hung p{margin:0;color:var(--phu)}
+.tem{display:inline-block;border:3px double #E05A7A;color:#E05A7A;border-radius:10px;padding:2px 12px;font-weight:800;letter-spacing:.08em;transform:rotate(-3deg);margin-bottom:10px;font-size:13px;background:#fff}
+.buoc{display:grid;gap:8px;background:linear-gradient(135deg,#EEEAFF,#E1EFFF);border-radius:24px;padding:16px 18px}
+.buoc div{display:flex;gap:10px;align-items:center;background:rgba(255,255,255,.75);border-radius:14px;padding:8px 12px;font-size:14.5px}
+.buoc b{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--tim);color:#fff;font-size:14px}
+.loc{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:4px 0 14px}
+.chip{border:1px solid var(--vien);background:#fff;border-radius:999px;padding:6px 14px;font-weight:600;color:var(--phu);font-size:14.5px}
+.chip.on{background:var(--tim);border-color:var(--tim);color:#fff}
+.ic{width:1.35em;height:1.35em;vertical-align:-.3em;object-fit:contain;flex:none}
+.logo i{background:none!important}
+.logo i img{width:42px;height:42px;filter:drop-shadow(0 3px 6px rgba(255,170,0,.35))}
+.the-gv{display:flex;align-items:center;gap:16px;background:#fff;border-radius:24px;border:1px solid var(--vien);box-shadow:var(--bong);padding:14px 18px;margin:6px 0 16px;flex-wrap:wrap}
+.anh-gv{width:74px;height:74px;border-radius:50%;object-fit:cover;border:4px solid var(--tim2)}
+.tt-gv{display:flex;flex-direction:column;line-height:1.35;flex:1 1 180px;min-width:0}
+.tt-gv b{font-size:19px;color:#3B2A8F;letter-spacing:.02em}
+.tt-gv span{color:var(--phu);font-size:14px}
+.nhan-mau{display:inline-block;width:max-content;font-size:11.5px!important;font-weight:800;letter-spacing:.06em;color:#C2185B!important;background:var(--hong2);border-radius:999px;padding:1px 10px;margin-bottom:3px}
+.ghi-gv{margin:0 0 0 auto;max-width:360px;color:var(--phu);font-size:13.5px;background:var(--vang2);border-radius:14px;padding:8px 12px}
+.tim-kiem{background-image:url("icon/tim.png")!important;background-repeat:no-repeat!important;background-position:12px center!important;background-size:20px!important;padding-left:40px!important;margin-left:auto;border:1px solid var(--vien);border-radius:999px;padding:8px 14px;min-width:220px;background:#fff;font:inherit}
+.cap{margin:22px 0 10px;font-size:19px;display:flex;align-items:center;gap:8px}
+.cap span{font-size:13px;font-weight:600;color:var(--phu);background:#fff;border:1px solid var(--vien);border-radius:999px;padding:1px 10px}
+.luoi{display:grid;grid-template-columns:repeat(auto-fill,minmax(205px,1fr));gap:16px}
+.mon{background:#fff;border-radius:22px;border:1px solid var(--vien);box-shadow:var(--bong);padding:10px 10px 12px;text-decoration:none;display:flex;flex-direction:column;gap:8px;transition:transform .15s,box-shadow .15s}
+.mon:hover{transform:translateY(-3px);box-shadow:0 12px 28px rgba(124,108,240,.2)}
+.mon .hinh svg{width:100%;height:auto;display:block;border-radius:16px}
+.mon b{font-size:16.5px;padding:0 4px}
+.mon small{color:var(--phu);font-size:13px;padding:0 4px;display:flex;gap:6px;flex-wrap:wrap}
+.nhan{display:inline-block;border-radius:999px;padding:0 8px;font-weight:700;font-size:12px}
+.n-mo{background:var(--xanh2);color:#16856B}.n-khoa{background:#F3F0F7;color:#8A84A3}
+/* trang môn */
+.dau-mon{display:grid;grid-template-columns:200px 1fr auto;gap:18px;align-items:center;background:#fff;border-radius:24px;border:1px solid var(--vien);box-shadow:var(--bong);padding:14px}
+.dau-mon .hinh svg{width:100%;display:block;border-radius:16px}
+.dau-mon h1{margin:0 0 4px;font-size:26px}
+.dau-mon p{margin:0;color:var(--phu)}
+.lui{display:inline-flex;align-items:center;gap:6px;text-decoration:none;color:var(--tim);font-weight:700;margin:0 0 10px}
+.ds{background:#fff;border-radius:22px;border:1px solid var(--vien);box-shadow:var(--bong);overflow:hidden}
+.ds .khoi{padding:10px 16px;background:linear-gradient(90deg,#EEEAFF,#FFF);font-weight:800;color:#5847D8;border-top:1px solid var(--vien)}
+.ds .on{padding:7px 16px;background:var(--vang2);font-weight:700;color:#9A6A00;font-size:14px;border-top:1px solid var(--vien)}
+.ds .khoi:first-child,.ds .on:first-child{border-top:0}
+.dong{display:flex;align-items:center;gap:12px;padding:10px 14px 10px 16px;border-top:1px solid #F6F2FA}
+.dong .so{flex:none;width:34px;height:34px;border-radius:12px;display:grid;place-items:center;font-weight:800;font-size:13.5px}
+.dong .ten{flex:1;min-width:0}
+.dong .ten b{font-weight:600;display:block}
+.dong .ten small{color:var(--phu);font-size:12.5px}
+.dong.mo{background:linear-gradient(90deg,#F0FBF6,#fff 60%)}
+.dong.mo .so{background:var(--xanh);color:#fff}
+.dong.mo .ten b{color:#1F2F3A}
+.dong.khoa{cursor:pointer;color:#9A95B0}
+.dong.khoa .so{background:#F3F0F7;color:#A9A3BF}
+.dong.khoa:hover{background:#FBF9FD}
+.dong.de .so{border-radius:50%}
+.nut{display:inline-flex;align-items:center;gap:5px;border-radius:12px;padding:7px 12px;font-weight:700;font-size:14px;text-decoration:none;border:1px solid var(--vien);background:#fff;color:var(--chu);white-space:nowrap}
+.nut.chinh{background:var(--tim);border-color:var(--tim);color:#fff}
+.nut.chinh:hover{filter:brightness(1.07)}
+.nut:hover{border-color:#D9CFF5}
+.nut-nhom{display:flex;gap:6px;flex:none}
+.khoa-tag{flex:none;font-size:13px;font-weight:700;color:#A9A3BF;display:flex;align-items:center;gap:4px}
+.mo-nhanh{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px;margin:14px 0 6px}
+.the-mo{background:#fff;border:2px solid #BFEBDD;border-radius:20px;padding:14px 16px;display:flex;flex-direction:column;gap:10px;box-shadow:var(--bong)}
+.the-mo .loai{font-size:12.5px;font-weight:800;letter-spacing:.04em;color:#16856B;text-transform:uppercase}
+.the-mo b{font-size:16px;line-height:1.35}
+.the-mo .nut-nhom{flex-wrap:wrap}
+.goi-y{margin:16px 0;background:linear-gradient(135deg,#FFE4EC,#FFF3D1);border-radius:20px;padding:14px 18px;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.goi-y p{margin:0;flex:1;min-width:220px}
+/* kết quả */
+.menu-excel{position:absolute;right:0;top:calc(100% + 6px);z-index:30;background:#fff;border:1px solid var(--vien);border-radius:14px;box-shadow:var(--bong);padding:6px;min-width:250px}
+.menu-excel a{display:block;white-space:nowrap;padding:9px 12px;border-radius:10px;text-decoration:none;font-weight:700}
+.menu-excel a small{color:var(--phu);font-weight:500;margin-left:4px}
+.menu-excel a:hover{background:#F4F0FF}
+.seg{display:inline-flex;background:#fff;border:1px solid var(--vien);border-radius:999px;padding:4px;gap:4px;box-shadow:var(--bong)}
+.seg button{border:0;background:transparent;border-radius:999px;padding:8px 16px;font-weight:700;color:var(--phu)}
+.seg button.on{background:var(--tim);color:#fff}
+.seg small{display:block;font-weight:500;font-size:11.5px;opacity:.85}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding:10px 2px 8px;margin:10px 0 0;scrollbar-width:thin}
+.tabs button{flex:none;border:1px solid var(--vien);background:#fff;border-radius:12px 12px 4px 4px;padding:7px 12px;font-weight:600;font-size:14px;color:var(--phu)}
+.tabs button.on{background:var(--tim2);border-color:#CFC6FA;color:#4B3BC8}
+.tabs button.chinh{font-weight:800}
+.khung-bang{background:#fff;border-radius:18px;border:1px solid var(--vien);box-shadow:var(--bong);overflow:auto;max-height:70vh;position:relative}
+table.bang{border-collapse:separate;border-spacing:0;font-size:13.5px;min-width:100%}
+.bang th,.bang td{border-bottom:1px solid #F1ECF7;border-right:1px solid #F6F2FA;padding:6px 10px;white-space:nowrap;text-align:left;vertical-align:top}
+.bang thead th{position:sticky;top:0;background:#F4F1FF;color:#4B3BC8;z-index:1}
+.bang td.so-dong{color:#B4AFC8;font-size:12px;text-align:right;background:#FCFBFE}
+.bang .d1{background:#DDF7EF;color:#11795F;font-weight:700;text-align:center}
+.bang .d2{background:#FFF3D1;color:#8A6200;font-weight:700;text-align:center}
+.bang .d0{background:#FFE4EC;color:#B3264E;font-weight:700;text-align:center}
+.bang td.dai{white-space:normal;min-width:260px}
+.bang tr.tieu td{font-weight:800;color:#5847D8;background:#FAF8FF}
+.thanh-cong-cu{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:10px 0}
+.thanh-cong-cu .tim-kiem{margin-left:0}
+.ghi{color:var(--phu);font-size:13.5px}
+.cho{padding:40px;text-align:center;color:var(--phu)}
+.vong{width:34px;height:34px;border-radius:50%;border:4px solid var(--tim2);border-top-color:var(--tim);animation:quay 1s linear infinite;margin:0 auto 10px}
+@keyframes quay{to{transform:rotate(360deg)}}
+/* báo cáo */
+.bc{display:grid;grid-template-columns:1.2fr 1fr;gap:18px;align-items:center;background:#fff;border-radius:24px;border:1px solid var(--vien);box-shadow:var(--bong);padding:22px}
+.bc h1{margin:0 0 8px}
+.bc ul{margin:10px 0 16px;padding-left:20px;color:var(--phu)}
+.bc .anh{background:linear-gradient(135deg,#EEEAFF,#DDF7EF);border-radius:20px;padding:18px;display:grid;gap:10px}
+.bc .anh div{background:#fff;border-radius:14px;padding:10px 14px;display:flex;justify-content:space-between;font-weight:700}
+/* hộp thoại */
+.mo-hop{position:fixed;inset:0;background:rgba(46,42,71,.35);display:grid;place-items:center;z-index:60;padding:16px}
+.hop{background:#fff;border-radius:24px;max-width:420px;width:100%;padding:22px;box-shadow:0 20px 60px rgba(46,42,71,.25);text-align:center}
+.hop .bieu{font-size:44px}
+.hop h3{margin:6px 0}
+.hop p{color:var(--phu);margin:0 0 16px}
+.hop .nut-nhom{justify-content:center;flex-wrap:wrap}
+.bao{position:fixed;left:50%;bottom:84px;transform:translateX(-50%);background:#2E2A47;color:#fff;padding:10px 18px;border-radius:999px;z-index:70;font-weight:600;font-size:14.5px;box-shadow:0 8px 24px rgba(0,0,0,.2)}
+.mua-noi{position:fixed;right:16px;bottom:16px;z-index:45}
+.chan{max-width:1180px;margin:0 auto;padding:0 16px 30px;color:var(--phu);font-size:13px;text-align:center}
+.an{display:none!important}
+@media (max-width:760px){
+  .anh-hung,.bc{grid-template-columns:1fr}
+  .the-hung h1{font-size:22px}
+  .dau-in{gap:8px}
+  .logo b{font-size:15px}
+  .dh{order:3;width:100%;display:grid;grid-template-columns:repeat(3,1fr);gap:4px}
+  .dh a{padding:8px 2px;font-size:14px;justify-content:center;white-space:nowrap;flex-direction:column;gap:2px}
+  .dh a .ic{width:28px;height:28px}
+  .ghi-gv{margin:0;max-width:none}
+  .anh-gv{width:56px;height:56px}
+  .the-gv{gap:10px 12px;padding:12px 14px}
+  .tt-gv b{font-size:17px}
+  .tt-gv span{font-size:13px}
+  .ghi-gv{font-size:12.5px;padding:6px 10px}
+  .mua-noi{padding:10px 16px;font-size:15px}
+  .buoc{padding:10px}.buoc div{padding:6px 10px;font-size:13.5px}
+  .dau .mua{padding:8px 12px;font-size:14px}
+  .tim-kiem{margin-left:0;min-width:0;width:100%}
+  .luoi{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .mon{padding:7px 7px 10px;border-radius:18px}
+  .mon b{font-size:15px}
+  .dau-mon{grid-template-columns:110px 1fr}
+  .dau-mon .mua{grid-column:1/-1;justify-content:center}
+  .dau-mon h1{font-size:20px}
+  .dong{flex-wrap:wrap;padding:10px 12px}
+  .dong.mo .nut-nhom{width:100%;padding-left:46px}
+  .mo-nhanh{grid-template-columns:1fr}
+  .mua-noi{right:10px;bottom:10px}
+}
+.the-gv .anh-gv{width:132px;height:176px;border-radius:14px;object-fit:contain;background:#fff;flex:none}
+.tt-gv .khau{margin-top:5px;font-weight:800;font-size:14.5px;color:#B3134E}.tt-gv .khau i{font-style:normal;white-space:nowrap;display:inline-block}
+.nen-link{position:fixed;inset:0;z-index:900;background:rgba(40,30,80,.5);display:flex;align-items:flex-start;justify-content:center;padding:20px 12px;overflow:auto}
+.hop-link{position:relative;margin:auto;background:#fff;border-radius:22px;width:100%;max-width:480px;box-sizing:border-box;padding:20px 22px 16px;box-shadow:0 20px 60px rgba(40,30,80,.3)}
+.hop-link h2{margin:0 34px 2px 0;font-size:21px;color:#3B2A8F}.bai-link{margin:0 0 10px;font-weight:700}.chu-link{margin:4px 0 8px;color:#5F5978;font-size:13.5px}
+.hop-link label{display:block;font-weight:700;margin-top:12px}.hop-link input,.hop-link textarea{display:block;width:100%;box-sizing:border-box;margin-top:5px;border:1.5px solid #CFC5F2;border-radius:12px;padding:10px 12px;font:inherit;font-size:16.5px;font-weight:600;color:#2B2540;background:#fff;min-height:46px}
+.hop-link input::placeholder{color:#77708F;font-weight:500}.hop-link textarea{font-size:14px;font-weight:500;resize:vertical;overflow-wrap:anywhere}
+.chon-link{display:flex;flex-wrap:wrap;gap:6px;margin-top:7px}.chon-link button{border:1px solid #CFC5F2;background:#F6F3FF;color:#4B36B8;border-radius:999px;padding:7px 12px;font:inherit;font-size:13.5px;font-weight:700;cursor:pointer}
+.loi-link{color:#A61B29;font-weight:700;margin:8px 0;min-height:1.3em}.nut.to{width:100%;justify-content:center;padding:12px;font-size:16px}
+.ra-link{margin-top:14px;padding:12px;border-radius:14px;background:#EEF7EE}.tom-link{margin:0;font-weight:700;color:#1B5E20}.ra-link .nut-nhom{flex-wrap:wrap;margin-top:10px}
+.x-link{position:absolute;right:12px;top:12px;width:38px;height:38px;border:0;border-radius:50%;background:#F1EDFF;color:#4B36B8;font-size:24px;line-height:1;cursor:pointer}.hop-link .thoat{display:block;margin:12px auto 0;cursor:pointer}
+@media(max-width:560px){.the-gv .anh-gv{width:105px;height:140px}.the-gv .tt-gv{flex:1 1 150px}.the-gv .tt-gv b{font-size:min(16px,3.95vw);letter-spacing:0;white-space:nowrap}.tt-gv .khau{font-size:12.5px}.hop-link{padding:18px 16px 14px}}
+.pm{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding:12px 18px;background:#5847D8;color:#fff;font-weight:800;font-size:19px}.pm small{font-weight:600;font-size:13.5px;opacity:.95}
+.lop-pm{display:flex;gap:8px;flex-wrap:wrap}
+.dang-nhap{max-width:440px;margin:20px auto;background:#fff;border-radius:24px;border:1px solid var(--vien);box-shadow:var(--bong);padding:24px;text-align:center}
+.dang-nhap h2{margin:6px 0}.dang-nhap p{color:var(--phu);margin:0 0 14px}
+.dang-nhap input{width:100%;border:1px solid var(--vien);border-radius:14px;padding:11px 14px;font:inherit;font-size:17px;text-align:center;letter-spacing:.12em}
+.dang-nhap .nut{margin-top:12px;justify-content:center;width:100%;padding:11px}
+.dang-nhap .loi{color:#B3264E;font-weight:600;min-height:1.4em;margin-top:8px}
+.dong.khoa{cursor:pointer}
+.luoi-khoa{grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.luoi-khoa .hinh{position:relative}.luoi-khoa .hinh svg,.dau-mon.khoa .hinh svg{filter:grayscale(.55);opacity:.6}
+.luoi-khoa .hinh img{position:absolute;right:8px;top:8px;width:30px;height:30px;background:#fff;border-radius:50%;padding:4px}
+.luoi-khoa .mon b{color:var(--phu);font-size:15.5px}
+@media(max-width:560px){.luoi-khoa{grid-template-columns:repeat(3,1fr);gap:8px}.luoi-khoa .mon{padding:6px 6px 9px;border-radius:16px;gap:6px}.luoi-khoa .mon b{font-size:13.5px;padding:0 2px;white-space:nowrap}.luoi-khoa .mon small{padding:0}.luoi-khoa .hinh img{width:22px;height:22px;right:4px;top:4px;padding:3px}}
+.nhom-lop{margin:14px 0 8px;font-weight:800;color:#5847D8}
+.thoat{border:0;background:none;color:var(--phu);text-decoration:underline;font-size:13px}
+.an{display:none!important}
+.thanh-link{display:flex;align-items:center;gap:10px 16px;flex-wrap:wrap;background:#FFF6DC;border:1px solid #F2DFA6;border-radius:18px;padding:12px 16px;margin:12px 0}.thanh-link.khoa-hoc{background:#E6F6EF;border-color:#BFE5D4}.thanh-link.chua-mo{background:#F3EFFF;border-color:#D5CBFA}
+.thanh-link h3{margin:0;flex:1 1 100%;font-size:17px}.thanh-link .ghi{flex:1 1 100%;color:#4A4560}.o-nho{display:inline-flex;align-items:center;gap:7px;flex-wrap:wrap}.o-nho b{font-size:14.5px}
+.thanh-link select,.thanh-link input{border:1px solid #CFC5F2;border-radius:12px;padding:7px 10px;font:inherit;font-size:16px;font-weight:700;background:#fff;color:#2B2540;min-height:42px;box-sizing:border-box}.thanh-link .o-phut{width:84px}.thanh-link .o-mk{width:190px}.thanh-link .nut{min-height:42px}
+.vua-tao{flex:1 1 100%;display:flex;align-items:center;gap:8px 12px;flex-wrap:wrap;background:#EEF7EE;border:1px solid #B9DDBE;border-radius:14px;padding:10px 14px;box-sizing:border-box}.vua-tao[hidden]{display:none}.vua-tao b{color:#1B5E20}.vua-tao textarea{flex:1 1 100%;box-sizing:border-box;width:100%;border:1px dashed #9CC7A3;border-radius:10px;padding:8px 10px;font:inherit;font-size:13.5px;resize:vertical;overflow-wrap:anywhere;background:#fff}
+.dau-lk{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}.dau-lk h1{margin:0;font-size:26px}.con{color:#16704F;font-weight:700}.het{color:#A61B29;font-weight:700}
+@media(max-width:700px){.dh{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr));width:100%;gap:4px}.dh a{min-width:0;padding:7px 2px!important;text-align:center;font-size:12.5px;line-height:1.25;justify-content:flex-start}}
+@media(max-width:560px){.o-nho{width:100%}.o-nho b{flex:1 1 100%}.o-nho select{flex:1 1 130px;min-width:0}.thanh-link .o-mk{flex:1 1 130px;min-width:0}.thanh-link input[type=datetime-local]{flex:1 1 180px;min-width:0}.thanh-link .nut-nhom{width:100%;flex-wrap:wrap}.thanh-link .nut-nhom .nut{flex:1 1 auto;justify-content:center}}
+
+.dau-mon{display:block}.dong.mo{color:inherit;text-decoration:none}</style>
+</head>
+<body>
+<header class="dau"><div class="dau-in"><span class="logo"><i><img src="../icon/logo.svg" alt=""></i><span><b>Phiếu bài tập Online</b><small>CÔ THẢO NGÂN · TOÁN 6</small></span></span></div></header>
+<main id="noiDung"></main>
+<script>
+'use strict';
+const LESSON_ID = 'KHOA', DS = [{"k": "pm", "t": "Học kì 2 – Giữa kì (Bài 23–35)", "n": "15 phiếu bài học · 5 đề ôn luyện"}, {"k": "bai", "t": "Bài 23. Mở rộng khái niệm phân số. Phân số bằng nhau", "s": "toan6-bai23-imqve9", "n": 18}, {"k": "bai", "t": "Bài 24. So sánh phân số. Hỗn số dương", "s": "toan6-bai24-twg4kv", "n": 18}, {"k": "bai", "t": "Bài 25. Phép cộng và phép trừ phân số", "s": "toan6-bai25-za3n25", "n": 18}, {"k": "bai", "t": "Bài 26. Phép nhân và phép chia phân số", "s": "toan6-bai26-mbif44", "n": 18}, {"k": "bai", "t": "Bài 27. Hai bài toán về phân số", "s": "toan6-bai27-dlx67t", "n": 18}, {"k": "bai", "t": "Ôn tập chương VI. Phân số", "s": "toan6-ontap06-0mkj3o", "n": 18}, {"k": "bai", "t": "Bài 28. Số thập phân", "s": "toan6-bai28-hp45bv", "n": 18}, {"k": "bai", "t": "Bài 29. Tính toán với số thập phân", "s": "toan6-bai29-80oeeo", "n": 18}, {"k": "bai", "t": "Bài 30. Làm tròn và ước lượng", "s": "toan6-bai30-9tvi2l", "n": 18}, {"k": "bai", "t": "Bài 31. Một số bài toán về tỉ số và tỉ số phần trăm", "s": "toan6-bai31-9t2c2f", "n": 18}, {"k": "bai", "t": "Ôn tập chương VII. Số thập phân", "s": "toan6-ontap07-qrud48", "n": 18}, {"k": "bai", "t": "Bài 32. Điểm và đường thẳng", "s": "toan6-bai32-6u1vjn", "n": 18}, {"k": "bai", "t": "Bài 33. Điểm nằm giữa hai điểm. Tia", "s": "toan6-bai33-iunara", "n": 18}, {"k": "bai", "t": "Bài 34. Đoạn thẳng. Độ dài đoạn thẳng", "s": "toan6-bai34-dg8ox8", "n": 18}, {"k": "bai", "t": "Bài 35. Trung điểm của đoạn thẳng", "s": "toan6-bai35-fx296y", "n": 18}, {"k": "on", "t": "Ôn tập giữa học kì 2"}, {"k": "de", "t": "Đề ôn luyện Giữa học kì 2 – Đề 1", "s": "toan6-gk2de1-ee8d40", "n": 22}, {"k": "de", "t": "Đề ôn luyện Giữa học kì 2 – Đề 2", "s": "toan6-gk2de2-vn75dr", "n": 22}, {"k": "de", "t": "Đề ôn luyện Giữa học kì 2 – Đề 3", "s": "toan6-gk2de3-z9k0uz", "n": 22}, {"k": "de", "t": "Đề ôn luyện Giữa học kì 2 – Đề 4", "s": "toan6-gk2de4-ksqahr", "n": 22}, {"k": "de", "t": "Đề ôn luyện Giữa học kì 2 – Đề 5", "s": "toan6-gk2de5-oohso7", "n": 22}, {"k": "pm", "t": "Học kì 2 – Cuối năm (Bài 36–43)", "n": "10 phiếu bài học · 5 đề ôn luyện"}, {"k": "bai", "t": "Bài 36. Góc", "s": "toan6-bai36-j6v83f", "n": 18}, {"k": "bai", "t": "Bài 37. Số đo góc", "s": "toan6-bai37-2rb1i6", "n": 18}, {"k": "bai", "t": "Ôn tập chương VIII. Những hình hình học cơ bản", "s": "toan6-ontap08-wxpoqs", "n": 18}, {"k": "bai", "t": "Bài 38. Dữ liệu và thu thập dữ liệu", "s": "toan6-bai38-m6ra0d", "n": 18}, {"k": "bai", "t": "Bài 39. Bảng thống kê và biểu đồ tranh", "s": "toan6-bai39-qyv781", "n": 18}, {"k": "bai", "t": "Bài 40. Biểu đồ cột", "s": "toan6-bai40-brr05u", "n": 18}, {"k": "bai", "t": "Bài 41. Biểu đồ cột kép", "s": "toan6-bai41-yxl8ua", "n": 18}, {"k": "bai", "t": "Bài 42. Kết quả có thể và sự kiện trong trò chơi, thí nghiệm", "s": "toan6-bai42-yl43dq", "n": 18}, {"k": "bai", "t": "Bài 43. Xác suất thực nghiệm", "s": "toan6-bai43-0vu1r4", "n": 18}, {"k": "bai", "t": "Ôn tập chương IX. Dữ liệu và xác suất thực nghiệm", "s": "toan6-ontap09-1l32iy", "n": 18}, {"k": "on", "t": "Ôn tập cuối năm"}, {"k": "de", "t": "Đề ôn luyện Cuối năm – Đề 1", "s": "toan6-cnde1-gxzkus", "n": 22}, {"k": "de", "t": "Đề ôn luyện Cuối năm – Đề 2", "s": "toan6-cnde2-ygqnfb", "n": 22}, {"k": "de", "t": "Đề ôn luyện Cuối năm – Đề 3", "s": "toan6-cnde3-hm8mf8", "n": 22}, {"k": "de", "t": "Đề ôn luyện Cuối năm – Đề 4", "s": "toan6-cnde4-d6wp6f", "n": 22}, {"k": "de", "t": "Đề ôn luyện Cuối năm – Đề 5", "s": "toan6-cnde5-thln21", "n": 22}]; let phase = 'intro';
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+// Link cả khoá đã kiểm xong: hiện danh sách, mỗi phiếu mở bằng chính link này
+function LH_XONG(o) {
+  const q = '/?k=' + encodeURIComponent(new URLSearchParams(location.search).get('k')), p = n => String(n).padStart(2, '0'), d = new Date(o.han);
+  document.getElementById('noiDung').innerHTML = `<section class="dau-mon"><div><h1>Toán 6 học kì 2</h1><p>${o.xem ? '<b>Đang xem thử.</b> Không đếm giờ, không gửi điểm.' : `Em chọn phiếu để làm. ${o.lam ? `Mỗi phiếu làm trong <b>${o.lam} phút</b>, tính từ lúc bấm Bắt đầu. ` : ''}Link mở đến ${p(d.getHours())}:${p(d.getMinutes())} ngày ${p(d.getDate())}/${p(d.getMonth() + 1)}/${d.getFullYear()}.`}</p></div></section><div class="ds">` +
+    DS.map(x => x.k === 'pm' ? `<div class="pm"><span>${esc(x.t)}</span><small>${esc(x.n)}</small></div>` : x.k === 'on' ? `<div class="on">${esc(x.t)}</div>` : `<a class="dong mo${x.k === 'de' ? ' de' : ''}" href="../${x.s}${q}"><span class="so">${x.k === 'de' ? 'Đ' : (x.t.match(/^Bài (\d+)\./) || [0, 'Ô'])[1]}</span><span class="ten"><b>${esc(x.t)}</b><small>${x.n} câu${o.lam ? ` · ${o.lam} phút` : ''}</small></span><span class="nut chinh">Làm bài</span></a>`).join('') + '</div>';
+}
+</script>
+<script>
+/* === LINK ĐÃ KÝ + ĐỒNG HỒ LÀM BÀI (bộ THAONGAN-T6, 01/01/2027) ===
+   ?k=<số phút làm, cơ số 36>.<phút hết hạn từ 1970, cơ số 36>.<chữ ký>[.m]   – 0 = không đặt; .m = có mật khẩu.
+   Chữ ký ECDSA P-256 trên "BỘ|MÃ BÀI|phút làm|hạn|mật khẩu (băm)" nên sửa bất kì phần nào là link hỏng. Trang chỉ có khoá CÔNG KHAI.
+   Chữ đứng đầu: K. = link cả khoá (ký trên KHOA, mở mọi phiếu của bộ, giờ tính riêng từng phiếu); X. / Y. = xem thử 1 phiếu / cả khoá: không đếm giờ, không lưu, không gửi điểm.
+   Giờ lấy theo máy chủ (tiêu đề Date). Đã bắt đầu trước hạn thì vẫn làm tiếp / tải lại được đến hết số phút của lượt đó. */
+const LH=(function(){
+  const PUB={"kty": "EC", "crv": "P-256", "x": "kvwuuQviaQV8_ZejljWtezMw7yEQjtrHAkUl5w4UuF4", "y": "mC8YbJlpn6T8OBzVUxR7nGKEO8fCX-W93-ZuIZe5Ebk"}, BO='THAONGAN-T6', KMK='tn6_mk', CANH=5;
+  const o={ok:false,lam:0,han:0,bd:0,khoa:'',xem:false}; let MA=LESSON_ID;
+  const b64=s=>{s=s.replace(/-/g,'+').replace(/_/g,'/');while(s.length%4)s+='=';const r=atob(s),u=new Uint8Array(r.length);for(let i=0;i<r.length;i++)u[i]=r.charCodeAt(i);return u;};
+  const enc=s=>new TextEncoder().encode(s);
+  let g0=Date.now(), p0=performance.now();
+  o.bay=()=>g0+(performance.now()-p0);                    /* không theo đồng hồ máy: chỉnh giờ máy không thêm được giờ */
+  async function gioMayChu(){
+    try{ const ac=window.AbortController?new AbortController():null, h=ac?setTimeout(()=>ac.abort(),4000):0;
+      const r=await fetch(location.pathname+'?gio='+Date.now(),{method:'HEAD',cache:'no-store',signal:ac?ac.signal:undefined}); clearTimeout(h);
+      const d=Date.parse(r.headers.get('Date')||''); if(d){ g0=d; p0=performance.now(); return; } }catch(e){}
+    if(Math.abs(Date.now()-o.bay())>3000){ g0=Math.max(Date.now(),o.bay()); p0=performance.now(); } }
+  document.addEventListener('visibilitychange',()=>{ if(document.visibilityState==='visible') gioMayChu(); });
+  const st=document.createElement('style');
+  st.textContent=`.lh-man{position:fixed;inset:0;z-index:5000;overflow:auto;background:linear-gradient(160deg,#FFF8EC,#F3EEFF);display:flex;align-items:center;justify-content:center;padding:18px;font-family:inherit}
+.lh-hop{background:#fff;border-radius:22px;max-width:460px;width:100%;box-sizing:border-box;padding:26px 22px;box-shadow:0 18px 50px rgba(60,40,120,.18);text-align:center;line-height:1.55;color:#2B2540}
+.lh-hop .bt{font-size:2.6rem;line-height:1}.lh-hop h3{margin:8px 0 6px;font-size:1.3rem;color:#5B3CC4}.lh-hop p{margin:6px 0;color:#4A4560}.lh-hop .lh-chu{margin-top:12px;color:#5F5978}
+.lh-hop input{width:100%;box-sizing:border-box;margin:10px 0 4px;padding:12px 14px;border:2px solid #D9D0FA;border-radius:14px;font:inherit;font-size:1.2rem;font-weight:700;text-align:center;color:#2B2540;background:#fff}
+.lh-hop .lh-loi{color:#A61B29;font-weight:700;min-height:1.5em}.lh-hop button{background:#6B4FD8;color:#fff;border:0;border-radius:999px;padding:12px 32px;font:inherit;font-size:1.1rem;font-weight:800;cursor:pointer}
+.pill.lh-gio{font-weight:800;font-variant-numeric:tabular-nums;background:#EEF7EE;color:#1E6B34;white-space:nowrap}.pill.lh-gio.it{background:#FDE8EA;color:#A61B29}
+.lh-bao{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:4000;background:#A61B29;color:#fff;padding:12px 18px;border-radius:14px;box-sizing:border-box;width:max-content;max-width:92vw;box-shadow:0 10px 30px rgba(0,0,0,.25);font-weight:700;text-align:center;line-height:1.45}
+.lh-bao button{margin-left:10px;background:#fff;color:#A61B29;border:0;border-radius:999px;padding:4px 14px;font-weight:800;cursor:pointer;font-family:inherit}
+.lh-xem{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:3000;display:flex;align-items:center;gap:10px;background:#3B2A8F;color:#fff;border-radius:999px;padding:8px 12px 8px 18px;box-shadow:0 10px 30px rgba(40,30,80,.35);white-space:nowrap;font-weight:700}.lh-xem button{border:0;border-radius:999px;background:#fff;color:#3B2A8F;font:inherit;font-weight:800;padding:9px 15px;cursor:pointer}.lh-xem span{min-width:54px;text-align:center}
+@media(max-width:560px){.statusbar{gap:8px;padding-left:10px;padding-right:10px}.pill.lh-gio,.pill.count{padding:6px 11px;font-size:.95rem}}`;
+  document.head.appendChild(st);
+  const man=document.createElement('div'); man.className='lh-man'; man.id='lhMan';
+  man.innerHTML='<div class="lh-hop"><div class="bt">⏳</div><h3>Đang mở phiếu bài tập…</h3><p>Em chờ một chút nhé.</p></div>'; document.body.appendChild(man);
+  const chan=(t,l)=>{ man.innerHTML=`<div class="lh-hop" id="lhChan"><div class="bt">🔒</div><h3>${t}</h3><p>${l}</p><p class="lh-chu">Em hãy xin cô link mới để làm bài.</p></div>`; };
+  const p2=n=>(n<10?'0':'')+n, chuGio=ms=>{ const d=new Date(ms); return `${p2(d.getHours())}:${p2(d.getMinutes())} ngày ${p2(d.getDate())}/${p2(d.getMonth()+1)}/${d.getFullYear()}`; };
+  const KHL=()=>'tn6_luot|'+LESSON_ID+'|'+o.khoa;         /* giờ hết bài của lượt đã bắt đầu bằng đúng link này */
+  const hetLuot=()=>{ try{ return +localStorage.getItem(KHL())||0; }catch(e){ return 0; } };
+  const chuanMk=s=>String(s||'').normalize('NFC').trim().replace(/\s+/g,' ').toLowerCase();
+  async function bamMk(mk,a,b){ const k=await crypto.subtle.importKey('raw',enc(mk),'PBKDF2',false,['deriveBits']);
+    const r=new Uint8Array(await crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',salt:enc([BO,MA,a,b].join('|')),iterations:150000},k,256)); return [...r].map(x=>p2x(x)).join(''); }
+  const p2x=x=>(x<16?'0':'')+x.toString(16);
+  function hoiMk(thu){ let nho={}; try{ nho=JSON.parse(localStorage.getItem(KMK)||'{}'); }catch(e){}
+    return new Promise(async xong=>{
+      if(nho[o.khoa]&&await thu(nho[o.khoa])) return xong(true);
+      man.innerHTML='<form class="lh-hop" id="lhMk"><div class="bt">🔑</div><h3>Nhập mật khẩu để mở phiếu</h3><p>Mật khẩu do cô gửi kèm link.</p><input id="lhO" type="text" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="40" aria-label="Mật khẩu"><p class="lh-loi" id="lhL" role="alert"></p><button id="lhV">Mở phiếu</button></form>';
+      const f=document.getElementById('lhMk'), i=document.getElementById('lhO'), l=document.getElementById('lhL'), v=document.getElementById('lhV');
+      ['keydown','keyup','keypress','pointerdown','touchstart'].forEach(t=>f.addEventListener(t,e=>e.stopPropagation())); try{ i.focus(); }catch(e){} i.oninput=()=>{ l.textContent=''; };
+      f.onsubmit=async e=>{ e.preventDefault(); const mk=chuanMk(i.value); if(!mk){ l.textContent='Em nhập mật khẩu nhé.'; return; }
+        v.disabled=true; const d=await thu(mk); v.disabled=false; if(!d){ l.textContent='Mật khẩu chưa đúng, em thử lại nhé.'; i.select(); return; }
+        nho[o.khoa]=mk; const ks=Object.keys(nho); if(ks.length>60) delete nho[ks[0]]; try{ localStorage.setItem(KMK,JSON.stringify(nho)); }catch(e){} xong(true); }; }); }
+  async function kiem(){
+    const k=new URLSearchParams(location.search).get('k')||'', m=k.match(/^(?:([KXY])\.)?(0|[1-9a-z][0-9a-z]{0,2})\.(0|[1-9a-z][0-9a-z]{0,6})\.([\w-]{80,90})(\.m)?$/);
+    if(!k) return chan('Phiếu này cần link của cô','Phiếu chỉ mở được bằng link cô gửi.');
+    if(!m) return chan('Link chưa đúng','Link bị thiếu hoặc sai ký tự. Em mở lại đúng link cô gửi nhé.');
+    if(!(window.crypto&&crypto.subtle)) return chan('Trình duyệt chưa mở được','Em mở link bằng Chrome, Safari hoặc Cốc Cốc bản mới nhé.');
+    const ki=m.splice(1,1)[0]; MA=ki==='K'?'KHOA':ki==='X'?'XEM:'+LESSON_ID:ki==='Y'?'XEM:KHOA':LESSON_ID; o.xem=ki==='X'||ki==='Y';
+    o.khoa=m[3].slice(0,24); o.lam=parseInt(m[1],36); o.han=parseInt(m[2],36)*60000; const coMk=!!m[4];
+    let key; try{ key=await crypto.subtle.importKey('jwk',PUB,{name:'ECDSA',namedCurve:'P-256'},false,['verify']); }catch(e){ return chan('Trình duyệt chưa mở được','Em mở link bằng Chrome, Safari hoặc Cốc Cốc bản mới nhé.'); }
+    const thu=async mk=>{ try{ return await crypto.subtle.verify({name:'ECDSA',hash:'SHA-256'},key,b64(m[3]),enc([BO,MA,m[1],m[2],mk===null?'':'MK:'+await bamMk(mk,m[1],m[2])].join('|'))); }catch(e){ return false; } };
+    if(!coMk&&!await thu(null)) return chan('Link chưa đúng','Link không phải của phiếu này hoặc đã bị sửa.');
+    await gioMayChu(); const hl=hetLuot();
+    if(o.han&&o.bay()>=o.han&&!(hl&&o.bay()<hl)) return chan('Link đã hết hạn',`Link này hết hạn lúc ${chuGio(o.han)}.`);
+    if(coMk) await hoiMk(thu);
+    if(o.han&&o.bay()>=o.han&&!(hl&&o.bay()<hl)) return chan('Link đã hết hạn',`Link này hết hạn lúc ${chuGio(o.han)}.`);   /* để màn mật khẩu quá hạn rồi mới nhập */
+    o.ok=true; man.remove(); if(typeof LH_XONG==='function') return LH_XONG(o); ghiCau(); if(o.xem) xemThu(); }
+  /* Xem thử: vào thẳng câu 1, đi tới lui tự do. Không có mã lượt nên không lưu, không gửi gì về file báo cáo */
+  function xemThu(){ start(null); const t=document.createElement('div'); t.className='lh-xem'; t.innerHTML='<b>Xem thử</b><button type="button" data-d="-1">‹ Trước</button><span id="lhSo"></span><button type="button" data-d="1">Sau ›</button>'; document.body.appendChild(t); document.body.style.paddingBottom='84px';
+    const so=()=>{ document.getElementById('lhSo').textContent=(phase==='quiz'?view+1:N)+' / '+N; }; so(); setInterval(so,300);
+    t.onclick=e=>{ const b=e.target.closest('button'); if(!b) return; const i=phase==='quiz'?view+ +b.dataset.d:N-1; if(i<0||i>=N) return; if(phase!=='quiz'){ phase='quiz'; buildNav(); } stopAudio(); cur=view=i; picked=null; renderQuestion(); ganKhung(true); so(); }; }
+  function ghiCau(){ const e=document.getElementById('lhCau'); if(e&&o.ok&&o.lam) e.textContent=`Em có ${o.lam} phút làm bài, tính từ lúc bấm Bắt đầu. Tải lại trang không được thêm giờ. Hết giờ, bài tự nộp.`; }
+  o.ghiCau=ghiCau;
+  o.start=old=>{ if(!o.ok) return; if(o.han&&o.bay()>=o.han&&!(old&&old.bd)){ document.body.appendChild(man); chan('Link đã hết hạn',`Link này hết hạn lúc ${chuGio(o.han)}.`); throw new Error('LH: hết hạn'); }
+    o.bd=(old&&old.bd)||o.bay(); if(o.lam) try{ localStorage.setItem(KHL(),String(o.bd+o.lam*60000)); }catch(e){}
+    start(old); tick(); };
+  let pill=null, daBao=false, daNop=false;
+  function bao(t,ms){ document.querySelectorAll('.lh-bao').forEach(x=>x.remove()); const b=document.createElement('div'); b.className='lh-bao'; b.setAttribute('role','alert'); b.textContent=t; const n=document.createElement('button'); n.type='button'; n.textContent='Đã hiểu'; n.onclick=()=>b.remove(); b.appendChild(n); document.body.appendChild(b); if(ms) setTimeout(()=>b.remove(),ms); }
+  function tick(){
+    if(!o.lam||!o.bd) return; if(phase!=='quiz'){ if(pill){ pill.remove(); pill=null; } return; }
+    const con=Math.max(0,o.bd+o.lam*60000-o.bay()), s=Math.ceil(con/1000), canh=Math.min(CANH,o.lam/3);
+    if(!pill){ const sb=document.querySelector('.statusbar'); if(sb){ pill=document.createElement('span'); pill.className='pill lh-gio'; pill.id='lhGio'; pill.title='Thời gian còn lại'; sb.appendChild(pill); } }
+    if(pill){ pill.textContent='⏱ '+Math.floor(s/60)+':'+p2(s%60); pill.classList.toggle('it',con<=canh*60000); }
+    if(con>0&&con<=canh*60000&&!daBao){ daBao=true; bao('⏰ Sắp hết giờ! Em làm nốt các câu còn lại nhé.',8000); }
+    if(con<=0&&!daNop){ daNop=true;
+      try{ if(!locked(cur)&&!missing(QUIZ_DATA[cur],S[cur].v)) check(); }catch(e){}            /* câu đang làm đã điền đủ thì chấm luôn */
+      if(Date.now()-t0>o.lam*60000||t0>Date.now()) t0=Date.now()-o.lam*60000;
+      try{ stopAudio(); }catch(e){} showResult(); bao('⌛ Hết giờ. Bài của em đã tự nộp.',0); } }
+  setInterval(tick,500); kiem(); return o;
+})();
+</script>
+</body>
+</html>

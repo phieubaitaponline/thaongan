@@ -1092,7 +1092,7 @@ function renderIntro(){
    <h2>TOÁN 6 — BÀI 35. TRUNG ĐIỂM CỦA ĐOẠN THẲNG</h2><div class="sub">Bộ bài tập tương tác · 18 câu</div>
    <div class="guide"><b>Hướng dẫn làm bài.</b><ul><li>Bài gồm 18 câu, chia làm ba phần: Nhận biết, Thông hiểu và Vận dụng.</li><li>Mỗi câu em có tối đa hai lần trả lời: sai lần đầu em được xem gợi ý rồi thử lại.</li><li>Câu có nhiều ô hoặc nhiều ý phải đúng tất cả mới được tính.</li><li id="lhCau">Bài luyện tập không giới hạn thời gian.</li><li>Mỗi em chỉ làm bài một lần. Nếu lỡ tắt trang, em mở lại và ghi đúng họ tên, lớp như cũ để làm tiếp.</li></ul></div>
    ${REPORT.introForm()}<div class="actions"><button class="btn btn-main" id="startBtn">Bắt đầu làm bài</button></div></div></section>`;
-  document.getElementById('startBtn').onclick=()=>LH.ok&&REPORT.guardStart(LH.start);
+  document.getElementById('startBtn').onclick=()=>LH.ok&&(LH.xem?start(null):REPORT.guardStart(LH.start));
 }
 function start(old){
   if(old&&old.picks&&old.picks.length===QUIZ_POOL.length&&old.S&&old.S.length===QUIZ_POOL.length){ PICKS=old.picks.map((k,i)=>(k<QUIZ_POOL[i].length?k:0)); QUIZ_DATA=PICKS.map((k,i)=>QUIZ_POOL[i][k]); S=old.S; t0=old.t0; cur=S.findIndex(x=>!x.status); }
@@ -1745,7 +1745,7 @@ const REPORT=(function(){
     const acts=app.querySelectorAll('.actions'), act=acts[acts.length-1];
     if(act){ const b=document.createElement('button'); b.className='btn btn-xls'; b.id='xlsBtn'; b.textContent='Tải kết quả (Excel)'; b.onclick=download; act.insertBefore(b,act.firstChild);
     }
-    if(act&&REPORT_URL&&REPORT_URL.indexOf('http')===0){ const g=document.createElement('div'); g.className='gui-tt'; g.id='guiTT'; g.dataset.id=attemptId; act.parentNode.insertBefore(g,act); }
+    if(act&&attemptId&&REPORT_URL&&REPORT_URL.indexOf('http')===0){ const g=document.createElement('div'); g.className='gui-tt'; g.id='guiTT'; g.dataset.id=attemptId; act.parentNode.insertBefore(g,act); }
     progress(); }
   function prefill(){ // trong LMS: lấy sẵn tên học sinh
     const ln=SCORM.get('cmi.learner_name','cmi.core.student_name'); if(!ln) return;
@@ -1778,10 +1778,11 @@ renderIntro();
 /* === LINK ĐÃ KÝ + ĐỒNG HỒ LÀM BÀI (bộ THAONGAN-T6, 01/01/2027) ===
    ?k=<số phút làm, cơ số 36>.<phút hết hạn từ 1970, cơ số 36>.<chữ ký>[.m]   – 0 = không đặt; .m = có mật khẩu.
    Chữ ký ECDSA P-256 trên "BỘ|MÃ BÀI|phút làm|hạn|mật khẩu (băm)" nên sửa bất kì phần nào là link hỏng. Trang chỉ có khoá CÔNG KHAI.
+   Chữ đứng đầu: K. = link cả khoá (ký trên KHOA, mở mọi phiếu của bộ, giờ tính riêng từng phiếu); X. / Y. = xem thử 1 phiếu / cả khoá: không đếm giờ, không lưu, không gửi điểm.
    Giờ lấy theo máy chủ (tiêu đề Date). Đã bắt đầu trước hạn thì vẫn làm tiếp / tải lại được đến hết số phút của lượt đó. */
 const LH=(function(){
   const PUB={"kty": "EC", "crv": "P-256", "x": "kvwuuQviaQV8_ZejljWtezMw7yEQjtrHAkUl5w4UuF4", "y": "mC8YbJlpn6T8OBzVUxR7nGKEO8fCX-W93-ZuIZe5Ebk"}, BO='THAONGAN-T6', KMK='tn6_mk', CANH=5;
-  const o={ok:false,lam:0,han:0,bd:0,khoa:''};
+  const o={ok:false,lam:0,han:0,bd:0,khoa:'',xem:false}; let MA=LESSON_ID;
   const b64=s=>{s=s.replace(/-/g,'+').replace(/_/g,'/');while(s.length%4)s+='=';const r=atob(s),u=new Uint8Array(r.length);for(let i=0;i<r.length;i++)u[i]=r.charCodeAt(i);return u;};
   const enc=s=>new TextEncoder().encode(s);
   let g0=Date.now(), p0=performance.now();
@@ -1801,6 +1802,7 @@ const LH=(function(){
 .pill.lh-gio{font-weight:800;font-variant-numeric:tabular-nums;background:#EEF7EE;color:#1E6B34;white-space:nowrap}.pill.lh-gio.it{background:#FDE8EA;color:#A61B29}
 .lh-bao{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:4000;background:#A61B29;color:#fff;padding:12px 18px;border-radius:14px;box-sizing:border-box;width:max-content;max-width:92vw;box-shadow:0 10px 30px rgba(0,0,0,.25);font-weight:700;text-align:center;line-height:1.45}
 .lh-bao button{margin-left:10px;background:#fff;color:#A61B29;border:0;border-radius:999px;padding:4px 14px;font-weight:800;cursor:pointer;font-family:inherit}
+.lh-xem{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:3000;display:flex;align-items:center;gap:10px;background:#3B2A8F;color:#fff;border-radius:999px;padding:8px 12px 8px 18px;box-shadow:0 10px 30px rgba(40,30,80,.35);white-space:nowrap;font-weight:700}.lh-xem button{border:0;border-radius:999px;background:#fff;color:#3B2A8F;font:inherit;font-weight:800;padding:9px 15px;cursor:pointer}.lh-xem span{min-width:54px;text-align:center}
 @media(max-width:560px){.statusbar{gap:8px;padding-left:10px;padding-right:10px}.pill.lh-gio,.pill.count{padding:6px 11px;font-size:.95rem}}`;
   document.head.appendChild(st);
   const man=document.createElement('div'); man.className='lh-man'; man.id='lhMan';
@@ -1811,7 +1813,7 @@ const LH=(function(){
   const hetLuot=()=>{ try{ return +localStorage.getItem(KHL())||0; }catch(e){ return 0; } };
   const chuanMk=s=>String(s||'').normalize('NFC').trim().replace(/\s+/g,' ').toLowerCase();
   async function bamMk(mk,a,b){ const k=await crypto.subtle.importKey('raw',enc(mk),'PBKDF2',false,['deriveBits']);
-    const r=new Uint8Array(await crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',salt:enc([BO,LESSON_ID,a,b].join('|')),iterations:150000},k,256)); return [...r].map(x=>p2x(x)).join(''); }
+    const r=new Uint8Array(await crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',salt:enc([BO,MA,a,b].join('|')),iterations:150000},k,256)); return [...r].map(x=>p2x(x)).join(''); }
   const p2x=x=>(x<16?'0':'')+x.toString(16);
   function hoiMk(thu){ let nho={}; try{ nho=JSON.parse(localStorage.getItem(KMK)||'{}'); }catch(e){}
     return new Promise(async xong=>{
@@ -1823,19 +1825,24 @@ const LH=(function(){
         v.disabled=true; const d=await thu(mk); v.disabled=false; if(!d){ l.textContent='Mật khẩu chưa đúng, em thử lại nhé.'; i.select(); return; }
         nho[o.khoa]=mk; const ks=Object.keys(nho); if(ks.length>60) delete nho[ks[0]]; try{ localStorage.setItem(KMK,JSON.stringify(nho)); }catch(e){} xong(true); }; }); }
   async function kiem(){
-    const k=new URLSearchParams(location.search).get('k')||'', m=k.match(/^(0|[1-9a-z][0-9a-z]{0,2})\.(0|[1-9a-z][0-9a-z]{0,6})\.([\w-]{80,90})(\.m)?$/);
+    const k=new URLSearchParams(location.search).get('k')||'', m=k.match(/^(?:([KXY])\.)?(0|[1-9a-z][0-9a-z]{0,2})\.(0|[1-9a-z][0-9a-z]{0,6})\.([\w-]{80,90})(\.m)?$/);
     if(!k) return chan('Phiếu này cần link của cô','Phiếu chỉ mở được bằng link cô gửi.');
     if(!m) return chan('Link chưa đúng','Link bị thiếu hoặc sai ký tự. Em mở lại đúng link cô gửi nhé.');
     if(!(window.crypto&&crypto.subtle)) return chan('Trình duyệt chưa mở được','Em mở link bằng Chrome, Safari hoặc Cốc Cốc bản mới nhé.');
+    const ki=m.splice(1,1)[0]; MA=ki==='K'?'KHOA':ki==='X'?'XEM:'+LESSON_ID:ki==='Y'?'XEM:KHOA':LESSON_ID; o.xem=ki==='X'||ki==='Y';
     o.khoa=m[3].slice(0,24); o.lam=parseInt(m[1],36); o.han=parseInt(m[2],36)*60000; const coMk=!!m[4];
     let key; try{ key=await crypto.subtle.importKey('jwk',PUB,{name:'ECDSA',namedCurve:'P-256'},false,['verify']); }catch(e){ return chan('Trình duyệt chưa mở được','Em mở link bằng Chrome, Safari hoặc Cốc Cốc bản mới nhé.'); }
-    const thu=async mk=>{ try{ return await crypto.subtle.verify({name:'ECDSA',hash:'SHA-256'},key,b64(m[3]),enc([BO,LESSON_ID,m[1],m[2],mk===null?'':'MK:'+await bamMk(mk,m[1],m[2])].join('|'))); }catch(e){ return false; } };
+    const thu=async mk=>{ try{ return await crypto.subtle.verify({name:'ECDSA',hash:'SHA-256'},key,b64(m[3]),enc([BO,MA,m[1],m[2],mk===null?'':'MK:'+await bamMk(mk,m[1],m[2])].join('|'))); }catch(e){ return false; } };
     if(!coMk&&!await thu(null)) return chan('Link chưa đúng','Link không phải của phiếu này hoặc đã bị sửa.');
     await gioMayChu(); const hl=hetLuot();
     if(o.han&&o.bay()>=o.han&&!(hl&&o.bay()<hl)) return chan('Link đã hết hạn',`Link này hết hạn lúc ${chuGio(o.han)}.`);
     if(coMk) await hoiMk(thu);
     if(o.han&&o.bay()>=o.han&&!(hl&&o.bay()<hl)) return chan('Link đã hết hạn',`Link này hết hạn lúc ${chuGio(o.han)}.`);   /* để màn mật khẩu quá hạn rồi mới nhập */
-    o.ok=true; man.remove(); ghiCau(); }
+    o.ok=true; man.remove(); if(typeof LH_XONG==='function') return LH_XONG(o); ghiCau(); if(o.xem) xemThu(); }
+  /* Xem thử: vào thẳng câu 1, đi tới lui tự do. Không có mã lượt nên không lưu, không gửi gì về file báo cáo */
+  function xemThu(){ start(null); const t=document.createElement('div'); t.className='lh-xem'; t.innerHTML='<b>Xem thử</b><button type="button" data-d="-1">‹ Trước</button><span id="lhSo"></span><button type="button" data-d="1">Sau ›</button>'; document.body.appendChild(t); document.body.style.paddingBottom='84px';
+    const so=()=>{ document.getElementById('lhSo').textContent=(phase==='quiz'?view+1:N)+' / '+N; }; so(); setInterval(so,300);
+    t.onclick=e=>{ const b=e.target.closest('button'); if(!b) return; const i=phase==='quiz'?view+ +b.dataset.d:N-1; if(i<0||i>=N) return; if(phase!=='quiz'){ phase='quiz'; buildNav(); } stopAudio(); cur=view=i; picked=null; renderQuestion(); ganKhung(true); so(); }; }
   function ghiCau(){ const e=document.getElementById('lhCau'); if(e&&o.ok&&o.lam) e.textContent=`Em có ${o.lam} phút làm bài, tính từ lúc bấm Bắt đầu. Tải lại trang không được thêm giờ. Hết giờ, bài tự nộp.`; }
   o.ghiCau=ghiCau;
   o.start=old=>{ if(!o.ok) return; if(o.han&&o.bay()>=o.han&&!(old&&old.bd)){ document.body.appendChild(man); chan('Link đã hết hạn',`Link này hết hạn lúc ${chuGio(o.han)}.`); throw new Error('LH: hết hạn'); }
