@@ -213,7 +213,7 @@ table.bang{border-collapse:separate;border-spacing:0;font-size:13.5px;min-width:
 </div></header>
 <main id="noiDung"></main>
 <div class="chan">Phiếu bài tập Online · Học sinh mở link phiếu, nhập họ tên và lớp rồi làm bài – kết quả tự về file báo cáo của cô.</div>
-<script src="du_lieu.js?v=1"></script>
+<script src="du_lieu.js?v=37751faea8"></script>
 <script>
 'use strict';
 const GOC = './';
@@ -242,7 +242,7 @@ function theGv() {
 
 const CUA_CO = MON;
 // ---------- LẤY LINK ĐÃ KÝ: số phút làm, hạn mở link, mật khẩu (ô trống = không áp dụng) ----------
-const KY = window.KHOA_KY, BO_KY = 'THAONGAN-T6', te = s => new TextEncoder().encode(s);
+let KY = window.KHOA_KY; const BO_KY = 'THAONGAN-T6', te = s => new TextEncoder().encode(s);
 const tu64 = s => Uint8Array.from(atob(s.replace(/-/g, '+').replace(/_/g, '/')), c => c.charCodeAt(0));
 const ra64 = b => btoa(String.fromCharCode(...new Uint8Array(b))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
 const chuanMk = s => String(s || '').normalize('NFC').trim().replace(/\s+/g, ' ').toLowerCase();
@@ -260,7 +260,12 @@ async function moKhoa(mk) {
 // Link riêng của cô: …/#co=<mã>. Mở một lần thì máy này nhớ khoá, mã được xoá ngay khỏi thanh địa chỉ.
 async function linkRieng() {
   const m = /^#co=(.*)$/.exec(location.hash); if (!m) return; history.replaceState(null, '', location.pathname + location.search);
-  try { await moKhoa(m[1].trim()); bao('✅ Máy này đã sẵn sàng, cô bấm Lấy link ở từng bài'); } catch (e) { bao('Link riêng chưa đúng, cô mở lại link trong tin bàn giao nhé'); }
+  const ma = m[1].trim(), xong = () => bao('✅ Máy này đã sẵn sàng lấy link');
+  if (!(window.crypto && crypto.subtle)) return bao('Trình duyệt này chưa lấy link được, cô mở link riêng bằng Chrome hoặc Safari nhé');
+  try { await moKhoa(ma); return xong(); } catch (e) { }
+  // Trình duyệt có thể còn giữ du_lieu.js cũ (khoá cất bằng mã cũ): tải lại bản mới rồi thử đúng 1 lần nữa
+  try { const r = await fetch('du_lieu.js', { cache: 'reload' }); if (!r.ok) throw 0; const k = /window\.KHOA_KY=(\{.*\});/.exec(await r.text()); KY = JSON.parse(k[1]); } catch (e) { return bao('Chưa tải được dữ liệu, cô kiểm tra mạng rồi mở lại link riêng nhé'); }
+  try { await moKhoa(ma); xong(); } catch (e) { bao('Mã trong link riêng chưa đúng, cô chép lại nguyên link trong tin bàn giao nhé'); }
 }
 async function kyLink(p, phut, han, mk) {
   const a = phut ? phut.toString(36) : '0', b = han ? Math.floor(han / 60000).toString(36) : '0'; let duoi = '';
