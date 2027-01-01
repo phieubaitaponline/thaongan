@@ -251,11 +251,16 @@ let khoaKy = null;
 function kho(viec) { return new Promise((ok, loi) => { const r = indexedDB.open('thaongan6', 1); r.onupgradeneeded = () => r.result.createObjectStore('k'); r.onerror = () => loi(r.error); r.onsuccess = () => { const t = r.result.transaction('k', 'readwrite'), q = viec(t.objectStore('k')); t.oncomplete = () => { ok(q && q.result); r.result.close(); }; t.onerror = () => loi(t.error); }; }); }
 async function layKhoa() { if (khoaKy) return khoaKy; try { const x = await kho(s => s.get('ky')); if (x && x.x === KY.chung.x) khoaKy = x.k; } catch (e) { } return khoaKy; }
 async function moKhoa(mk) {
-  const g = await crypto.subtle.importKey('raw', te(mk.trim().toLowerCase().replace(/\s+/g, '')), 'PBKDF2', false, ['deriveKey']);
+  const g = await crypto.subtle.importKey('raw', te(mk), 'PBKDF2', false, ['deriveKey']);
   const a = await crypto.subtle.deriveKey({ name: 'PBKDF2', hash: 'SHA-256', salt: tu64(KY.kin.muoi), iterations: KY.kin.lap }, g, { name: 'AES-GCM', length: 256 }, false, ['decrypt']);
-  const b = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: tu64(KY.kin.iv) }, a, tu64(KY.kin.ma));   // sai mật khẩu -> lỗi
+  const b = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: tu64(KY.kin.iv) }, a, tu64(KY.kin.ma));   // sai mã -> lỗi
   khoaKy = await crypto.subtle.importKey('pkcs8', b, { name: 'ECDSA', namedCurve: 'P-256' }, false, ['sign']);
   try { await kho(s => s.put({ k: khoaKy, x: KY.chung.x }, 'ky')); } catch (e) { }
+}
+// Link riêng của cô: …/#co=<mã>. Mở một lần thì máy này nhớ khoá, mã được xoá ngay khỏi thanh địa chỉ.
+async function linkRieng() {
+  const m = /^#co=(.*)$/.exec(location.hash); if (!m) return; history.replaceState(null, '', location.pathname + location.search);
+  try { await moKhoa(m[1].trim()); bao('✅ Máy này đã sẵn sàng, cô bấm Lấy link ở từng bài'); } catch (e) { bao('Link riêng chưa đúng, cô mở lại link trong tin bàn giao nhé'); }
 }
 async function kyLink(p, phut, han, mk) {
   const a = phut ? phut.toString(36) : '0', b = han ? Math.floor(han / 60000).toString(36) : '0'; let duoi = '';
@@ -275,9 +280,7 @@ async function hopLink(p) {
   const khung = (t, h) => { n.innerHTML = `<${t} class="hop-link" role="dialog" aria-modal="true" aria-labelledby="tdLink">${dau}${h}</${t}>`; return n.firstElementChild; };
   if (!(window.crypto && crypto.subtle && window.indexedDB)) { khung('div', '<p class="loi-link">Trình duyệt này chưa tạo được link. Cô mở trang bằng Chrome, Cốc Cốc hoặc Safari bản mới nhé.</p>'); return; }
   if (!await layKhoa()) {
-    const f = khung('form', `<label>Mật khẩu của cô<input id="mkCo" type="text" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="40"></label><p class="chu-link">Chỉ hỏi lần đầu trên mỗi máy. Máy này sẽ nhớ cho các lần sau.</p><p class="loi-link" role="alert"></p><button class="nut chinh to" type="submit">Tiếp tục</button>`);
-    $('#mkCo').focus(); const l = f.querySelector('.loi-link'), b = f.querySelector('[type=submit]');
-    f.onsubmit = async e => { e.preventDefault(); if (!$('#mkCo').value.trim()) { l.textContent = 'Cô nhập mật khẩu nhé.'; return; } b.disabled = true; l.textContent = 'Đang mở…'; try { await moKhoa($('#mkCo').value); } catch (x) { khoaKy = null; l.textContent = 'Mật khẩu chưa đúng, cô thử lại nhé.'; b.disabled = false; return; } hopLink(p); };
+    khung('div', '<p class="chu-link to">Cô mở trang bằng <b>link riêng</b> trong tin bàn giao nhé. Mở một lần, máy này sẽ nhớ.</p><button class="nut chinh to" type="button" data-dong>Đã hiểu</button>');
     return;
   }
   const f = khung('form', `<p class="chu-link">Ô nào bỏ trống thì không áp dụng.</p>
@@ -286,8 +289,7 @@ async function hopLink(p) {
     <label>Link hết hạn lúc<input id="lHan" type="datetime-local"></label>
     <div class="chon-link" data-cho="han"><button type="button" data-h="0">21:00 hôm nay</button><button type="button" data-h="1">21:00 ngày mai</button><button type="button" data-h="7">21:00 sau 7 ngày</button></div>
     <label>Mật khẩu mở phiếu<input id="lMk" type="text" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="30" placeholder="Không cần mật khẩu"></label>
-    <p class="loi-link" role="alert"></p><button class="nut chinh to" type="submit">Tạo link</button><div class="ra-link" id="raLink" hidden></div>
-    <button type="button" class="thoat" id="quenKhoa">Quên mật khẩu của cô trên máy này</button>`);
+    <p class="loi-link" role="alert"></p><button class="nut chinh to" type="submit">Tạo link</button><div class="ra-link" id="raLink" hidden></div>`);
   const l = f.querySelector('.loi-link'), ra = $('#raLink'); let moi = '';
   const cu = () => { if (moi) { moi = ''; ra.hidden = true; ra.innerHTML = ''; } l.textContent = ''; };
   f.oninput = cu;
@@ -295,7 +297,6 @@ async function hopLink(p) {
     const b = e.target.closest('button'); if (!b) return;
     if (b.dataset.p) { $('#lPhut').value = b.dataset.p; cu(); }
     else if (b.dataset.h) { const d = new Date(); d.setDate(d.getDate() + +b.dataset.h); d.setHours(21, 0, 0, 0); $('#lHan').value = oGio(d); cu(); }
-    else if (b.id === 'quenKhoa') { khoaKy = null; try { await kho(s => s.delete('ky')); } catch (x) { } dongHop(); bao('Máy này đã quên mật khẩu của cô'); }
     else if (b.dataset.saochep) chep(b.dataset.saochep === 'link' ? moi : $('#tinLink').value, b.dataset.saochep === 'link' ? '✅ Đã sao chép link' : '✅ Đã sao chép tin nhắn');
   });
   f.noValidate = true;
@@ -477,8 +478,8 @@ function dieuHuong() {
   else veTrangChu();
   window.scrollTo(0, 0);
 }
-window.addEventListener('hashchange', dieuHuong);
-dieuHuong();
+window.addEventListener('hashchange', () => { linkRieng(); dieuHuong(); });
+linkRieng(); dieuHuong();
 </script>
 </body>
 </html>
